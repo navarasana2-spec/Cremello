@@ -1,0 +1,6 @@
+{
+  "name": "CREMELLO | Contemporary Patisserie & Café",
+  "description": "Contemporary premium dessert and patisserie brand. Thoughtfully crafted European patisserie, artisanal bakes, and vibrant café culture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
