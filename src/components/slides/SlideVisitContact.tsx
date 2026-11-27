@@ -1,28 +1,36 @@
 import React, { useState } from 'react';
 import {
   MapPin,
-  Clock,
-  Phone,
-  Navigation,
-  Calendar,
+  Pin,
+  Mail,
   Send,
   CheckCircle2,
   Instagram,
-  Sparkles,
+  Phone,
+  Navigation,
+  Map,
+  Image as ImageIcon,
+  ArrowLeft,
 } from 'lucide-react';
 import { STORE_LOCATIONS } from '../../data/products';
 import { InteractiveStoreMap } from '../InteractiveStoreMap';
+import { CremelloLogo } from '../CremelloLogo';
+import { RetroMarquee } from '../RetroDecor';
 import { ContactFormData } from '../../types';
 
 interface SlideVisitContactProps {
   onReserveTable: () => void;
+  onSelectSlide: (slideIndex: number) => void;
 }
 
-type FinaleTab = 'visit' | 'contact';
-
-export const SlideVisitContact: React.FC<SlideVisitContactProps> = ({ onReserveTable }) => {
-  const [activeTab, setActiveTab] = useState<FinaleTab>('visit');
+export const SlideVisitContact: React.FC<SlideVisitContactProps> = ({
+  onReserveTable,
+  onSelectSlide,
+}) => {
   const [activeLocationIndex, setActiveLocationIndex] = useState(0);
+  const [showMapView, setShowMapView] = useState(false);
+  const [showSayHelloDrawer, setShowSayHelloDrawer] = useState(false);
+
   const location = STORE_LOCATIONS[activeLocationIndex];
 
   // Newsletter state
@@ -71,154 +79,107 @@ export const SlideVisitContact: React.FC<SlideVisitContactProps> = ({ onReserveT
   return (
     <section
       aria-label="Visit Us and Contact"
-      className="min-h-full flex flex-col justify-center py-6 sm:py-8 bg-[#FFF3E3]"
+      className="min-h-full flex flex-col justify-between bg-[#4B2414] text-[#FFF6E5]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-5">
-        {/* Header + Toggle */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#4B2414]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7A8B4A]" />
-              <span>Neelankarai Beach Road · Chennai</span>
+      {/* Top Full-Width Butter Yellow Marquee Ribbon matching Screenshot 1 */}
+      <RetroMarquee
+        items={[
+          'GELATO',
+          'NEELANKARAI',
+          'CROISSANTS',
+          'TIRAMISU',
+          'AFFOGATO',
+          'CHEESECAKE',
+        ]}
+        bgClass="bg-[#F6E27F]"
+        textClass="text-[#4B2414]"
+        tilted={false}
+      />
+
+      {/* Main Content Split matching Screenshot 1 */}
+      <div className="flex-1 flex flex-col justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-4 space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          {/* LEFT: Cocoa Studio Cup Showcase or Live Interactive Map Toggle */}
+          <div className="lg:col-span-5 flex flex-col items-center">
+            <div className="relative w-full max-w-[380px] aspect-square rounded-3xl overflow-hidden bg-[#4B2414] border-2 border-[#6B3B24]">
+              {showMapView ? (
+                <div className="w-full h-full">
+                  <InteractiveStoreMap
+                    locationIndex={activeLocationIndex}
+                    storeName={location.name}
+                    storeArea={location.area}
+                    address={location.address}
+                    googleMapsQuery={location.googleMapsQuery}
+                  />
+                </div>
+              ) : (
+                <img
+                  src="/src/assets/images/cremello_atelier_duo_cocoa_1795515736678.jpg"
+                  alt="Cremello Caramel Affogato and Pistachio Cold Brew floating cups"
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              )}
             </div>
-            <h2 className="font-chunky text-2xl sm:text-4xl font-bold text-[#4B2414] mt-1">
-              Come Visit Us &amp; <span className="italic font-normal text-[#D9923B]">Say Ciao.</span>
-            </h2>
+
+            <div className="mt-3 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowMapView((v) => !v)}
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider rounded-full bg-[#F6E27F] text-[#4B2414] border-2 border-[#37180B] retro-badge-shadow cursor-pointer"
+              >
+                {showMapView ? <ImageIcon className="w-3.5 h-3.5" /> : <Map className="w-3.5 h-3.5" />}
+                <span>{showMapView ? 'Show Studio Cups' : 'Interactive Map'}</span>
+              </button>
+
+              {STORE_LOCATIONS.map((loc, idx) => (
+                <button
+                  key={loc.name}
+                  type="button"
+                  onClick={() => setActiveLocationIndex(idx)}
+                  className={`px-3 py-1.5 text-[11px] font-bold rounded-full border cursor-pointer ${
+                    activeLocationIndex === idx
+                      ? 'bg-[#D2D0F8] text-[#4B2414] border-[#4B2414]'
+                      : 'bg-[#37180B] text-[#FFF6E5] border-[#6B3B24]'
+                  }`}
+                >
+                  {idx === 0 ? 'Neelankarai' : 'ECR Bar'}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="inline-flex p-1 bg-[#FDE7CF] rounded-full border border-[#E6D2BC] self-start md:self-auto">
-            <button
-              type="button"
-              onClick={() => setActiveTab('visit')}
-              className={`px-4 py-2 text-xs font-bold rounded-full cursor-pointer ${
-                activeTab === 'visit' ? 'bg-[#4B2414] text-white' : 'text-[#5C4033]'
-              }`}
-            >
-              Flagship &amp; Hours
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('contact')}
-              className={`px-4 py-2 text-xs font-bold rounded-full cursor-pointer ${
-                activeTab === 'contact' ? 'bg-[#4B2414] text-white' : 'text-[#5C4033]'
-              }`}
-            >
-              Message &amp; Sweet Club
-            </button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left Panel: Switches cleanly between Visit Info and Contact/Newsletter */}
-          <div className="lg:col-span-5 bg-[#FFFAF3] rounded-3xl p-6 border border-[#E6D2BC] shadow-xs flex flex-col justify-between">
-            {activeTab === 'visit' ? (
-              <div className="space-y-5">
-                <div className="flex flex-wrap gap-2">
-                  {STORE_LOCATIONS.map((loc, idx) => (
-                    <button
-                      key={loc.name}
-                      type="button"
-                      onClick={() => setActiveLocationIndex(idx)}
-                      className={`px-3.5 py-1.5 text-[11px] font-bold rounded-full cursor-pointer ${
-                        activeLocationIndex === idx
-                          ? 'bg-[#4B2414] text-white'
-                          : 'bg-[#FDE7CF] text-[#4B2414]'
-                      }`}
-                    >
-                      {loc.area}
-                    </button>
-                  ))}
-                </div>
-
-                <div>
-                  <h3 className="font-chunky text-xl font-bold text-[#4B2414]">{location.name}</h3>
-                  <p className="text-xs text-[#6B5142] mt-0.5">{location.seating}</p>
-                </div>
-
-                <div className="space-y-3.5 text-xs">
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-[#FFF3E3] flex items-center justify-center shrink-0 border border-[#E6D2BC]">
-                      <MapPin className="w-4 h-4 text-[#D9923B]" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-[#4B2414] uppercase tracking-wider text-[10px]">Address</p>
-                      <p className="text-[#5C4033] mt-0.5">{location.address}</p>
-                    </div>
+          {/* RIGHT: Bento Address Card + Tall Vertical Lavender "SAY HELLO" + Butter Yellow Hours Card */}
+          <div className="lg:col-span-7">
+            {showSayHelloDrawer ? (
+              <div className="bg-[#FFFDF8] text-[#4B2414] rounded-3xl p-5 sm:p-6 border-2 border-[#37180B] shadow-2xl space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-[10px] font-extrabold uppercase tracking-widest text-[#D9923B]">
+                      Atelier Concierge &amp; Sweet Club
+                    </p>
+                    <h3 className="font-retro text-2xl uppercase text-[#4B2414]">Say Hello to Cremello</h3>
                   </div>
-
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-[#FFF3E3] flex items-center justify-center shrink-0 border border-[#E6D2BC]">
-                      <Clock className="w-4 h-4 text-[#D9923B]" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-[#4B2414] uppercase tracking-wider text-[10px]">Hours</p>
-                      <p className="text-[#5C4033] mt-0.5">{location.hours}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-[#FFF3E3] flex items-center justify-center shrink-0 border border-[#E6D2BC]">
-                      <Phone className="w-4 h-4 text-[#D9923B]" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-[#4B2414] uppercase tracking-wider text-[10px]">Contact</p>
-                      <p className="text-[#5C4033] font-semibold mt-0.5">{location.phone}</p>
-                      <p className="text-[#6B5142]">{location.email}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-3 border-t border-[#E6D2BC] flex flex-wrap gap-2.5">
-                  <a
-                    href={`https://maps.google.com/?q=${location.googleMapsQuery}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-bold text-white bg-[#D9923B] hover:bg-[#C57E28] rounded-full"
-                  >
-                    <Navigation className="w-3.5 h-3.5" />
-                    <span>Directions</span>
-                  </a>
                   <button
                     type="button"
-                    onClick={onReserveTable}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-bold text-[#4B2414] bg-[#FDE7CF] hover:bg-[#E6D2BC] rounded-full cursor-pointer"
+                    onClick={() => setShowSayHelloDrawer(false)}
+                    className="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-extrabold uppercase bg-[#F6E27F] border-2 border-[#4B2414] rounded-full cursor-pointer"
                   >
-                    <Calendar className="w-3.5 h-3.5 text-[#D9923B]" />
-                    <span>Book Table</span>
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Back</span>
                   </button>
-                  <a
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Follow Cremello on Instagram"
-                    className="px-3.5 py-2.5 rounded-full bg-[#4B2414] text-[#FFF3E3] inline-flex items-center justify-center"
-                  >
-                    <Instagram className="w-4 h-4 text-[#E78DA6]" />
-                  </a>
                 </div>
-              </div>
-            ) : (
-              <div className="space-y-4">
+
                 {formSubmitted ? (
-                  <div className="bg-[#FFF3E3] border border-[#7A8B4A]/40 rounded-2xl p-6 text-center space-y-2">
-                    <CheckCircle2 className="w-8 h-8 text-[#7A8B4A] mx-auto" />
-                    <h4 className="font-chunky text-lg font-bold text-[#4B2414]">Message Received!</h4>
+                  <div className="bg-[#FFF6E5] border-2 border-[#7A8B4A] rounded-2xl p-5 text-center space-y-2">
+                    <CheckCircle2 className="w-7 h-7 text-[#7A8B4A] mx-auto" />
+                    <p className="font-retro text-xl uppercase">Message Received!</p>
                     <p className="text-xs text-[#5C4033]">
-                      Thank you, {formData.fullName}. Our atelier concierge will reply within 12 hours.
+                      Thanks, {formData.fullName}. Our Neelankarai team will reply shortly.
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setFormSubmitted(false);
-                        setFormData({ fullName: '', email: '', phone: '', inquiryType: 'general', message: '' });
-                      }}
-                      className="text-xs font-bold text-[#D9923B] underline cursor-pointer"
-                    >
-                      Send another message
-                    </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleContactSubmit} className="space-y-3" noValidate>
+                  <form onSubmit={handleContactSubmit} className="space-y-2.5" noValidate>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
                         <input
@@ -227,7 +188,7 @@ export const SlideVisitContact: React.FC<SlideVisitContactProps> = ({ onReserveT
                           aria-label="Full Name"
                           value={formData.fullName}
                           onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                          className="w-full px-3.5 py-2 bg-[#FFF3E3] border border-[#E6D2BC] rounded-xl text-xs text-[#4B2414]"
+                          className="w-full px-3.5 py-2 bg-[#FFF6E5] border border-[#4B2414]/25 rounded-xl text-xs text-[#4B2414]"
                         />
                         {formErrors.fullName && <p className="text-[10px] text-red-600 mt-0.5">{formErrors.fullName}</p>}
                       </div>
@@ -238,12 +199,11 @@ export const SlideVisitContact: React.FC<SlideVisitContactProps> = ({ onReserveT
                           aria-label="Phone Number"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full px-3.5 py-2 bg-[#FFF3E3] border border-[#E6D2BC] rounded-xl text-xs text-[#4B2414]"
+                          className="w-full px-3.5 py-2 bg-[#FFF6E5] border border-[#4B2414]/25 rounded-xl text-xs text-[#4B2414]"
                         />
                         {formErrors.phone && <p className="text-[10px] text-red-600 mt-0.5">{formErrors.phone}</p>}
                       </div>
                     </div>
-
                     <div>
                       <input
                         type="email"
@@ -251,26 +211,24 @@ export const SlideVisitContact: React.FC<SlideVisitContactProps> = ({ onReserveT
                         aria-label="Email Address"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-3.5 py-2 bg-[#FFF3E3] border border-[#E6D2BC] rounded-xl text-xs text-[#4B2414]"
+                        className="w-full px-3.5 py-2 bg-[#FFF6E5] border border-[#4B2414]/25 rounded-xl text-xs text-[#4B2414]"
                       />
                       {formErrors.email && <p className="text-[10px] text-red-600 mt-0.5">{formErrors.email}</p>}
                     </div>
-
                     <div>
                       <textarea
                         rows={2}
-                        placeholder="Custom cakes, gelato cart catering, or feedback *"
+                        placeholder="Custom cakes, gelato cart catering, or table inquiries *"
                         aria-label="Your Message"
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full px-3.5 py-2 bg-[#FFF3E3] border border-[#E6D2BC] rounded-xl text-xs text-[#4B2414] resize-none"
+                        className="w-full px-3.5 py-2 bg-[#FFF6E5] border border-[#4B2414]/25 rounded-xl text-xs text-[#4B2414] resize-none"
                       />
                       {formErrors.message && <p className="text-[10px] text-red-600 mt-0.5">{formErrors.message}</p>}
                     </div>
-
                     <button
                       type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 text-xs font-bold text-white bg-[#D9923B] hover:bg-[#C57E28] rounded-full cursor-pointer"
+                      className="inline-flex items-center gap-2 px-6 py-2 text-xs font-extrabold uppercase bg-[#F6E27F] border-2 border-[#4B2414] rounded-full retro-btn-shadow cursor-pointer"
                     >
                       <Send className="w-3.5 h-3.5" />
                       <span>Send Message</span>
@@ -279,28 +237,27 @@ export const SlideVisitContact: React.FC<SlideVisitContactProps> = ({ onReserveT
                 )}
 
                 {/* Newsletter Box */}
-                <div className="pt-3 border-t border-[#E6D2BC] space-y-2">
-                  <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#D9923B]">
-                    <Sparkles className="w-3.5 h-3.5 text-[#E78DA6]" />
-                    <span>Join The Cremello Circle (15% Off)</span>
-                  </div>
+                <div className="pt-3 border-t border-[#4B2414]/15 space-y-2">
+                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#4B2414]">
+                    Join The Sweet Club (15% Off Code: SWEETWELCOME)
+                  </p>
                   {newsletterSubscribed ? (
-                    <p className="text-xs text-[#7A8B4A] font-bold">
-                      Welcome! Use code <span className="text-[#D9923B]">SWEETWELCOME</span> in your bag.
+                    <p className="text-xs font-bold text-[#7A8B4A]">
+                      Welcome! Apply code <span className="underline">SWEETWELCOME</span> at checkout.
                     </p>
                   ) : (
                     <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
                       <input
                         type="email"
-                        placeholder="Enter email for secret bakes..."
+                        placeholder="Enter your email..."
                         aria-label="Newsletter email"
                         value={newsletterEmail}
                         onChange={(e) => setNewsletterEmail(e.target.value)}
-                        className="flex-1 px-3.5 py-2 bg-[#FFF3E3] border border-[#E6D2BC] rounded-full text-xs text-[#4B2414]"
+                        className="flex-1 px-3.5 py-2 bg-[#FFF6E5] border border-[#4B2414]/25 rounded-full text-xs text-[#4B2414]"
                       />
                       <button
                         type="submit"
-                        className="px-4 py-2 text-xs font-bold text-white bg-[#4B2414] rounded-full cursor-pointer"
+                        className="px-4 py-2 text-xs font-extrabold uppercase bg-[#4B2414] text-[#F6E27F] rounded-full cursor-pointer"
                       >
                         Join
                       </button>
@@ -309,18 +266,123 @@ export const SlideVisitContact: React.FC<SlideVisitContactProps> = ({ onReserveT
                   {newsletterError && <p className="text-[10px] text-red-600">{newsletterError}</p>}
                 </div>
               </div>
+            ) : (
+              <div className="space-y-3.5">
+                {/* Top Bento Row: Cream Address Card + Vertical Lavender SAY HELLO */}
+                <div className="grid grid-cols-12 gap-3.5 items-stretch">
+                  <div className="col-span-9 sm:col-span-10 bg-[#FFFDF8] text-[#4B2414] rounded-3xl p-5 sm:p-6 border-2 border-[#37180B] flex flex-col justify-between min-h-[175px]">
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-xs font-semibold text-[#6B5142]">Cremello is here</span>
+                      <MapPin className="w-7 h-7 text-[#4B2414] shrink-0" strokeWidth={1.75} />
+                    </div>
+
+                    <div className="space-y-2 pt-4">
+                      <p className="font-retro text-xl sm:text-2xl uppercase leading-tight text-[#4B2414]">
+                        {location.address}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-3 pt-1">
+                        <a
+                          href={`https://maps.google.com/?q=${location.googleMapsQuery}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase underline hover:text-[#D9923B]"
+                        >
+                          <Navigation className="w-3 h-3" />
+                          <span>Get Directions</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={onReserveTable}
+                          className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase underline hover:text-[#D9923B] cursor-pointer"
+                        >
+                          <span>Book a Table</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Tall Vertical Lavender "SAY HELLO" Card */}
+                  <button
+                    type="button"
+                    onClick={() => setShowSayHelloDrawer(true)}
+                    className="col-span-3 sm:col-span-2 bg-[#D2D0F8] hover:bg-[#C3C0F5] text-[#4B2414] rounded-3xl p-3 border-2 border-[#37180B] flex flex-col items-center justify-between retro-btn-shadow cursor-pointer"
+                    aria-label="Open Contact and Sweet Club form"
+                  >
+                    <Mail className="w-6 h-6 mt-1" strokeWidth={1.8} />
+                    <span
+                      className="font-retro text-base sm:text-lg uppercase tracking-wider"
+                      style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+                    >
+                      Say Hello
+                    </span>
+                  </button>
+                </div>
+
+                {/* Wide Butter Yellow Hours Bento Card */}
+                <div className="bg-[#F6E27F] text-[#4B2414] rounded-3xl p-5 sm:p-6 border-2 border-[#37180B] flex items-center justify-between gap-4">
+                  <div>
+                    <span className="text-xs font-semibold text-[#4B2414]/80 block">See you there</span>
+                    <p className="font-retro text-xl sm:text-2xl uppercase text-[#4B2414] mt-1">
+                      Monday — Sunday · 08:30 AM — 11:30 PM
+                    </p>
+                  </div>
+                  <Pin className="w-7 h-7 text-[#4B2414] shrink-0 rotate-12" strokeWidth={1.75} />
+                </div>
+              </div>
             )}
           </div>
+        </div>
 
-          {/* Right Panel: Interactive Neelankarai Store Map */}
-          <div className="lg:col-span-7 min-h-[360px] flex flex-col">
-            <InteractiveStoreMap
-              locationIndex={activeLocationIndex}
-              storeName={location.name}
-              storeArea={location.area}
-              address={location.address}
-              googleMapsQuery={location.googleMapsQuery}
-            />
+        {/* Footer Links & Logo Row matching bottom of Screenshot 1 */}
+        <div className="pt-4 border-t border-[#6B3B24] grid grid-cols-2 sm:grid-cols-4 gap-4 items-center text-xs">
+          <div className="col-span-2 sm:col-span-1 space-y-1">
+            <CremelloLogo size="sm" variant="cream" showTagline={false} />
+            <p className="text-[11px] text-[#FFF6E5]/75">
+              Artisanal gelato. Slow coastal moments.
+            </p>
+          </div>
+
+          <div>
+            <p className="font-retro text-sm uppercase tracking-wider text-[#F6E27F]">Quick Link</p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1 text-[#FFF6E5]/85">
+              <button type="button" onClick={() => onSelectSlide(0)} className="hover:text-[#F6E27F] cursor-pointer">
+                Parlour
+              </button>
+              <button type="button" onClick={() => onSelectSlide(1)} className="hover:text-[#F6E27F] cursor-pointer">
+                Menu
+              </button>
+              <button type="button" onClick={() => onSelectSlide(2)} className="hover:text-[#F6E27F] cursor-pointer">
+                Story
+              </button>
+              <button type="button" onClick={() => onSelectSlide(3)} className="hover:text-[#F6E27F] cursor-pointer">
+                3D Game
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p className="font-retro text-sm uppercase tracking-wider text-[#F6E27F]">Connect</p>
+            <p className="text-[11px] text-[#FFF6E5]/85 mt-1">{location.phone}</p>
+            <p className="text-[11px] text-[#FFF6E5]/70 truncate">{location.email}</p>
+          </div>
+
+          <div className="flex items-center sm:justify-end gap-2">
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="w-8 h-8 rounded-full bg-[#37180B] border border-[#6B3B24] flex items-center justify-center text-[#F48FB1] hover:border-[#F6E27F]"
+            >
+              <Instagram className="w-4 h-4" />
+            </a>
+            <a
+              href={`tel:${location.phone.replace(/\s+/g, '')}`}
+              aria-label="Call Cremello"
+              className="w-8 h-8 rounded-full bg-[#37180B] border border-[#6B3B24] flex items-center justify-center text-[#F6E27F] hover:border-[#F6E27F]"
+            >
+              <Phone className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </div>

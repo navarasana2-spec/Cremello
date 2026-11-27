@@ -1,12 +1,13 @@
 export type ProductCategory =
   | 'all'
+  | 'croissants-danish'
   | 'cakes-pastries'
   | 'cheesecakes'
-  | 'brownies-cookies'
-  | 'croissants-danish'
   | 'tiramisu-specialty'
-  | 'chocolate-creations'
+  | 'japanese-icecream'
   | 'icecream-sundaes'
+  | 'burgers'
+  | 'brownies-cookies'
   | 'coffee-beverages';
 
 export interface CategoryInfo {

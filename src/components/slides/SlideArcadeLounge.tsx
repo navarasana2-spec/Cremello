@@ -1,46 +1,43 @@
 import React, { useState } from 'react';
-import { Gamepad2, Sparkles, Trophy, Coffee, Award, ArrowRight } from 'lucide-react';
+import { Gamepad2, Trophy, Coffee, Award, ArrowRight, Sparkles } from 'lucide-react';
 import { ChefVariant, GameMode } from '../../game/gelatoGameLogic';
+import { PixelCheckerStamp } from '../RetroDecor';
 
 interface SlideArcadeLoungeProps {
   onLaunchGame: (chef: ChefVariant, mode: GameMode) => void;
+  onGoToVisit: () => void;
 }
 
 const CHEFS: Array<{
   id: ChefVariant;
   name: string;
   title: string;
-  color: string;
-  bg: string;
-  perk: string;
+  swatch: string;
 }> = [
   {
     id: 'pistachio',
     name: 'Chef Bronte',
     title: 'Pistachio Apron',
-    color: '#7A8B4A',
-    bg: '#EFF4E7',
-    perk: 'Classic Sicilian Gelataio style',
+    swatch: '#7A8B4A',
   },
   {
     id: 'berry',
     name: 'Chef Fragola',
-    title: 'Gelato Pink Apron',
-    color: '#E78DA6',
-    bg: '#FDEEF2',
-    perk: 'Vibrant Berry Patisserie flair',
+    title: 'Berry Pink Apron',
+    swatch: '#F48FB1',
   },
   {
     id: 'caramel',
     name: 'Chef Caramello',
-    title: 'Warm Caramel Apron',
-    color: '#D9923B',
-    bg: '#FDE7CF',
-    perk: 'Golden Honeycomb Master',
+    title: 'Honey Caramel Apron',
+    swatch: '#F6E27F',
   },
 ];
 
-export const SlideArcadeLounge: React.FC<SlideArcadeLoungeProps> = ({ onLaunchGame }) => {
+export const SlideArcadeLounge: React.FC<SlideArcadeLoungeProps> = ({
+  onLaunchGame,
+  onGoToVisit,
+}) => {
   const [selectedChef, setSelectedChef] = useState<ChefVariant>('pistachio');
   const [selectedMode, setSelectedMode] = useState<GameMode>('order_rush');
 
@@ -56,45 +53,49 @@ export const SlideArcadeLounge: React.FC<SlideArcadeLoungeProps> = ({ onLaunchGa
   return (
     <section
       aria-label="3D Pixar Gelato Arcade"
-      className="min-h-full flex items-center py-6 sm:py-8 bg-[#FFFAF3]"
+      className="min-h-full flex items-center py-5 sm:py-6 bg-[#4B2414] text-[#FFF6E5]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left: Interactive Chef & Mode Selector */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#4B2414]">
-              <span className="w-2 h-2 rounded-full bg-[#7A8B4A]" />
-              <span>Interactive 3D Parlour Experience</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          {/* Left: Neo-Retro Mode & Pixar Chef Selector */}
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#F48FB1]">
+                3D Pixar Parlour Arcade
+              </p>
+              <PixelCheckerStamp colorClass="bg-[#F6E27F]" className="hidden sm:grid w-28" />
             </div>
 
-            <h2 className="font-chunky text-3xl sm:text-4xl lg:text-5xl font-bold text-[#4B2414] leading-tight">
-              Cremello <span className="italic font-normal text-[#D9923B]">Gelato Chef 3D.</span>
+            <h2 className="font-retro text-4xl sm:text-5xl lg:text-[3.8rem] uppercase text-[#F6E27F]">
+              Gelato Chef 3D.
+              <br />
+              Scoop &amp; Serve.
             </h2>
 
-            <p className="text-sm sm:text-base text-[#5C4033] max-w-2xl leading-relaxed">
-              Step into our sunlit 3D Neelankarai courtyard as animated Chef Cremello! Catch falling scoops in your golden waffle coppa, grab Normandy croissants for 2x Magnet Fever, and serve happy 3D parlour guests at the counter.
+            <p className="text-sm text-[#FFF6E5]/85 max-w-xl leading-relaxed">
+              Run Chef Cremello across our sunlit 3D Neelankarai courtyard, catch pistachio, berry &amp; caramel scoops in your waffle coppa, and ring the counter bell for waiting guests!
             </p>
 
-            {/* Choose Game Mode */}
+            {/* Mode Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => setSelectedMode('order_rush')}
                 className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer ${
                   selectedMode === 'order_rush'
-                    ? 'bg-[#4B2414] text-[#FFF3E3] border-[#D9923B] shadow-md'
-                    : 'bg-[#FFF3E3] text-[#4B2414] border-[#E6D2BC] hover:border-[#D9923B]'
+                    ? 'bg-[#F6E27F] text-[#4B2414] border-[#37180B] retro-btn-shadow'
+                    : 'bg-[#37180B] text-[#FFF6E5] border-[#6B3B24] hover:border-[#F6E27F]'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#D9923B]">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider">
                     Interactive Mode
                   </span>
-                  <Sparkles className="w-4 h-4 text-[#E78DA6]" />
+                  <Sparkles className="w-4 h-4" />
                 </div>
-                <p className="font-chunky text-lg font-bold mt-1">Order Rush (3,000 pts)</p>
-                <p className={`text-xs mt-1 ${selectedMode === 'order_rush' ? 'text-[#FDE7CF]' : 'text-[#5C4033]'}`}>
-                  Match 2–3 scoop orders &amp; ring the bell for waiting 3D parlour guests!
+                <p className="font-retro text-xl uppercase mt-1">Order Rush · 3,000 Pts</p>
+                <p className="text-xs mt-1 opacity-85">
+                  Match guest gelato orders &amp; serve on glowing courtyard pads.
                 </p>
               </button>
 
@@ -103,121 +104,121 @@ export const SlideArcadeLounge: React.FC<SlideArcadeLoungeProps> = ({ onLaunchGa
                 onClick={() => setSelectedMode('coppa_fiesta')}
                 className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer ${
                   selectedMode === 'coppa_fiesta'
-                    ? 'bg-[#4B2414] text-[#FFF3E3] border-[#D9923B] shadow-md'
-                    : 'bg-[#FFF3E3] text-[#4B2414] border-[#E6D2BC] hover:border-[#D9923B]'
+                    ? 'bg-[#F6E27F] text-[#4B2414] border-[#37180B] retro-btn-shadow'
+                    : 'bg-[#37180B] text-[#FFF6E5] border-[#6B3B24] hover:border-[#F6E27F]'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#7A8B4A]">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider">
                     Arcade Mode
                   </span>
-                  <Trophy className="w-4 h-4 text-[#D9923B]" />
+                  <Trophy className="w-4 h-4" />
                 </div>
-                <p className="font-chunky text-lg font-bold mt-1">Coppa Fiesta (2,500 pts)</p>
-                <p className={`text-xs mt-1 ${selectedMode === 'coppa_fiesta' ? 'text-[#FDE7CF]' : 'text-[#5C4033]'}`}>
-                  Pure endless scoop-stacking combos &amp; dodging bitter cacao sparks!
+                <p className="font-retro text-xl uppercase mt-1">Coppa Fiesta · 2,500 Pts</p>
+                <p className="text-xs mt-1 opacity-85">
+                  High-speed scoop combos while dodging bitter cacao sparks.
                 </p>
               </button>
             </div>
 
-            {/* Choose 3D Pixar Chef Apron */}
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#6B5142] mb-2">
-                Select Your 3D Chef Character
-              </p>
-              <div className="grid grid-cols-3 gap-3">
-                {CHEFS.map((chef) => (
-                  <button
-                    key={chef.id}
-                    type="button"
-                    onClick={() => setSelectedChef(chef.id)}
-                    className={`p-3 rounded-2xl border-2 text-left transition-all cursor-pointer ${
-                      selectedChef === chef.id
-                        ? 'border-[#4B2414] bg-[#FFF3E3] shadow-sm'
-                        : 'border-[#E6D2BC] bg-white hover:border-[#D9923B]'
-                    }`}
+            {/* 3D Chef Apron Picker */}
+            <div className="grid grid-cols-3 gap-3">
+              {CHEFS.map((chef) => (
+                <button
+                  key={chef.id}
+                  type="button"
+                  onClick={() => setSelectedChef(chef.id)}
+                  className={`p-3 rounded-2xl border-2 text-left transition-all cursor-pointer ${
+                    selectedChef === chef.id
+                      ? 'bg-[#D2D0F8] text-[#4B2414] border-[#37180B] retro-badge-shadow'
+                      : 'bg-[#FFFDF8] text-[#4B2414] border-[#37180B]/30 hover:border-[#F6E27F]'
+                  }`}
+                >
+                  <span
+                    className="w-7 h-7 rounded-full border-2 border-[#4B2414] mb-1.5 inline-flex items-center justify-center text-[11px] font-extrabold text-[#4B2414]"
+                    style={{ backgroundColor: chef.swatch }}
                   >
-                    <div
-                      className="w-8 h-8 rounded-full border-2 border-[#4B2414] mb-2 flex items-center justify-center text-white text-xs font-bold"
-                      style={{ backgroundColor: chef.color }}
-                    >
-                      C
-                    </div>
-                    <p className="font-chunky text-sm font-bold text-[#4B2414]">{chef.name}</p>
-                    <p className="text-[11px] text-[#6B5142]">{chef.title}</p>
-                  </button>
-                ))}
-              </div>
+                    C
+                  </span>
+                  <p className="font-retro text-base uppercase leading-tight">{chef.name}</p>
+                  <p className="text-[10px] font-semibold text-[#5C4033]">{chef.title}</p>
+                </button>
+              ))}
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <button
                 type="button"
                 onClick={() => onLaunchGame(selectedChef, selectedMode)}
-                className="inline-flex items-center gap-2.5 px-8 py-4 text-sm font-extrabold uppercase tracking-wider text-white bg-[#D9923B] hover:bg-[#C57E28] rounded-full shadow-lg transition-transform active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#4B2414] bg-[#F6E27F] border-2 border-[#37180B] rounded-full retro-btn-shadow cursor-pointer"
               >
                 <Gamepad2 className="w-5 h-5" />
                 <span>Launch 3D Pixar Parlour</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
+              <button
+                type="button"
+                onClick={onGoToVisit}
+                className="inline-flex items-center gap-1.5 py-2 text-xs font-extrabold uppercase tracking-wider text-[#F6E27F] border-b-2 border-[#F6E27F] hover:text-[#F48FB1] hover:border-[#F48FB1] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>Visit Flagship</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+
               {highScore > 0 && (
-                <div className="px-4 py-2.5 rounded-full bg-[#FDE7CF] border border-[#D9923B]/40 text-xs font-bold text-[#4B2414] tabular-nums">
-                  Your Best Score: {highScore}
-                </div>
+                <span className="px-4 py-2 rounded-full bg-[#37180B] border border-[#F6E27F]/50 text-xs font-extrabold text-[#F6E27F] tabular-nums">
+                  Personal Best: {highScore}
+                </span>
               )}
             </div>
           </div>
 
-          {/* Right: Interactive Rewards & Power-ups Guide Card */}
-          <div className="lg:col-span-5 bg-[#4B2414] text-[#FFF3E3] rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-[#D9923B]/50 space-y-5">
+          {/* Right: Power-Ups & Real Reward Bento Card */}
+          <div className="lg:col-span-5 bg-[#FFFDF8] text-[#4B2414] rounded-3xl p-6 sm:p-7 border-2 border-[#37180B] shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#D9923B]">
-                Parlour Chef Guide
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#4B2414]">
+                Power-Ups &amp; Real Rewards
               </span>
-              <span className="px-3 py-1 rounded-full bg-[#7A8B4A] text-white text-[10px] font-bold">
-                100% Real-Time 3D
+              <span className="px-3 py-1 rounded-full bg-[#F48FB1] border border-[#4B2414] text-[10px] font-extrabold uppercase">
+                Live WebGL 3D
               </span>
             </div>
 
-            <h3 className="font-chunky text-2xl font-bold text-white">
-              Power-Ups &amp; Real Rewards
-            </h3>
-
             <div className="space-y-3 text-xs">
-              <div className="bg-[#37180B] p-3.5 rounded-2xl border border-[#6B3B24] flex items-start gap-3">
-                <span className="w-8 h-8 rounded-xl bg-[#D9923B] text-white flex items-center justify-center shrink-0 font-bold">
-                  2x
+              <div className="bg-[#FFF6E5] p-3.5 rounded-2xl border-2 border-[#4B2414] flex items-start gap-3">
+                <span className="w-9 h-9 rounded-xl bg-[#F6E27F] border-2 border-[#4B2414] flex items-center justify-center shrink-0 font-retro text-base">
+                  2X
                 </span>
                 <div>
-                  <p className="font-bold text-white">Normandy Croissant Rush</p>
-                  <p className="text-[#FDE7CF] mt-0.5">
-                    Doubles all points and turns your coppa into a scoop magnet for 6 seconds.
+                  <p className="font-extrabold uppercase text-[#4B2414]">Normandy Croissant Rush</p>
+                  <p className="text-[#5C4033] mt-0.5">
+                    Doubles points and activates automatic Scoop Magnet for 6 seconds.
                   </p>
                 </div>
               </div>
 
-              <div className="bg-[#37180B] p-3.5 rounded-2xl border border-[#6B3B24] flex items-start gap-3">
-                <span className="w-8 h-8 rounded-xl bg-[#7A8B4A] text-white flex items-center justify-center shrink-0">
-                  <Coffee className="w-4 h-4" />
+              <div className="bg-[#FFF6E5] p-3.5 rounded-2xl border-2 border-[#4B2414] flex items-start gap-3">
+                <span className="w-9 h-9 rounded-xl bg-[#D2D0F8] border-2 border-[#4B2414] flex items-center justify-center shrink-0">
+                  <Coffee className="w-4 h-4 text-[#4B2414]" />
                 </span>
                 <div>
-                  <p className="font-bold text-white">Espresso Turbo Shot</p>
-                  <p className="text-[#FDE7CF] mt-0.5">
-                    Boosts Chef running speed and instantly refreshes your Spacebar Dash!
+                  <p className="font-extrabold uppercase text-[#4B2414]">Espresso Turbo Shot</p>
+                  <p className="text-[#5C4033] mt-0.5">
+                    Increases running speed and resets Spacebar Dash cooldown instantly.
                   </p>
                 </div>
               </div>
 
-              <div className="bg-[#37180B] p-3.5 rounded-2xl border border-[#6B3B24] flex items-start gap-3">
-                <span className="w-8 h-8 rounded-xl bg-[#E78DA6] text-white flex items-center justify-center shrink-0">
+              <div className="bg-[#F6E27F] p-3.5 rounded-2xl border-2 border-[#4B2414] flex items-start gap-3">
+                <span className="w-9 h-9 rounded-xl bg-[#4B2414] text-[#F6E27F] flex items-center justify-center shrink-0">
                   <Award className="w-4 h-4" />
                 </span>
                 <div>
-                  <p className="font-bold text-white">Unlock 15% Off Your Real Order</p>
-                  <p className="text-[#FDE7CF] mt-0.5">
-                    Reach <strong>1,500 pts</strong> to unlock promo code{' '}
-                    <strong className="text-[#D9923B]">PIXARCHEF15</strong> in your Shopping Bag!
+                  <p className="font-extrabold uppercase text-[#4B2414]">Unlock 15% Off Real Orders</p>
+                  <p className="text-[#4B2414] mt-0.5">
+                    Score <strong>1,500+ pts</strong> to unlock promo code{' '}
+                    <strong className="underline">PIXARCHEF15</strong> in your bag!
                   </p>
                 </div>
               </div>

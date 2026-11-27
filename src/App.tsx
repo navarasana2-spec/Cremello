@@ -3,14 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Header, CREMELLO_SLIDES } from './components/Header';
-import { SlideParlourHero } from './components/slides/SlideParlourHero';
-import { SlideMenuShop } from './components/slides/SlideMenuShop';
-import { SlideStoryVibes } from './components/slides/SlideStoryVibes';
-import { SlideArcadeLounge } from './components/slides/SlideArcadeLounge';
-import { SlideVisitContact } from './components/slides/SlideVisitContact';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Header } from './components/Header';
+import { ScallopedWhySection } from './components/ScallopedWhySection';
+import { CravingCatalogSection } from './components/CravingCatalogSection';
+import { ShowcaseBottomSections } from './components/ShowcaseBottomSections';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartDrawer } from './components/CartDrawer';
 import { SearchModal } from './components/SearchModal';
@@ -24,8 +21,6 @@ import { ChefVariant, GameMode } from './game/gelatoGameLogic';
 const CART_STORAGE_KEY = 'cremello_cart_v1';
 
 export default function App() {
-  const [activeSlide, setActiveSlide] = useState<number>(0);
-
   // Menu & Filtering State
   const [activeCategory, setActiveCategory] = useState<ProductCategory>('all');
   const [dietaryFilter, setDietaryFilter] = useState<'all' | 'eggless' | 'nut-free'>('all');
@@ -47,9 +42,6 @@ export default function App() {
   const [show3DGame, setShow3DGame] = useState<boolean>(gameParams.active);
   const [selectedChef, setSelectedChef] = useState<ChefVariant>('pistachio');
   const [selectedMode, setSelectedMode] = useState<GameMode>('order_rush');
-
-  // Swipe Tracking Refs
-  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   // Cart State
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
@@ -73,44 +65,12 @@ export default function App() {
     }
   }, [cartItems]);
 
-  const goToSlide = useCallback((idx: number) => {
-    setActiveSlide(Math.max(0, Math.min(CREMELLO_SLIDES.length - 1, idx)));
-  }, []);
-
-  // Keyboard Left/Right Slide Navigation (when no modal or game is active)
-  useEffect(() => {
-    if (show3DGame || cartOpen || searchOpen || reservationOpen || selectedProduct) return;
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (e.key === 'ArrowRight') {
-        setActiveSlide((s) => Math.min(CREMELLO_SLIDES.length - 1, s + 1));
-      } else if (e.key === 'ArrowLeft') {
-        setActiveSlide((s) => Math.max(0, s - 1));
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [show3DGame, cartOpen, searchOpen, reservationOpen, selectedProduct]);
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    const t = e.touches[0];
-    touchStartRef.current = { x: t.clientX, y: t.clientY };
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (!touchStartRef.current) return;
-    const t = e.changedTouches[0];
-    const dx = t.clientX - touchStartRef.current.x;
-    const dy = t.clientY - touchStartRef.current.y;
-    touchStartRef.current = null;
-
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      if (dx < 0) goToSlide(activeSlide + 1);
-      else goToSlide(activeSlide - 1);
+  const scrollToSection = useCallback((sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  };
+  }, []);
 
   const handleAddToCart = (product: Product, quantity = 1) => {
     setCartItems((prev) => {
@@ -164,124 +124,83 @@ export default function App() {
   }
 
   return (
-    <div
-      data-active-slide={activeSlide}
-      className="h-screen w-full overflow-hidden bg-[#FFF3E3] text-[#4B2414] font-sans-body flex flex-col selection:bg-[#D9923B] selection:text-white"
-    >
-      {/* Top Fixed Bar */}
-      <Header
-        activeSlide={activeSlide}
-        cartCount={totalCartCount}
-        onSelectSlide={goToSlide}
-        onOpenCart={() => setCartOpen(true)}
-        onOpenSearch={() => setSearchOpen(true)}
-        onOpenReservation={() => setReservationOpen(true)}
-        onPlayGame={() => setShow3DGame(true)}
-      />
+    <div id="top" className="min-h-screen w-full cremello-pattern-bg py-0 sm:py-6 px-0 sm:px-6 lg:px-10 font-sans-body">
+      {/* Crisp Centered Single-Page Editorial Sheet matching Reference Showcase */}
+      <div className="max-w-[1160px] mx-auto bg-[#FFFDF9] text-[#1C1A19] shadow-[0_24px_64px_rgba(75,36,20,0.34)] overflow-hidden">
+        <Header
+          cartCount={totalCartCount}
+          onOpenCart={() => setCartOpen(true)}
+          onOpenReservation={() => setReservationOpen(true)}
+          onScrollToSection={scrollToSection}
+          onPlayGame={() => setShow3DGame(true)}
+        />
 
-      {/* 5-SLIDE HORIZONTAL SWIPING DECK */}
-      <main
-        className="flex-1 overflow-hidden relative"
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
-        <div
-          className="h-full flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{ transform: `translate3d(-${activeSlide * 100}%, 0, 0)` }}
-        >
-          {/* SLIDE 1: PARLOUR HERO + MOOD WHEEL */}
-          <div className="w-full h-full flex-shrink-0 overflow-y-auto">
-            <SlideParlourHero
-              onGoToMenu={() => goToSlide(1)}
-              onPlayGame={() => setShow3DGame(true)}
-              onViewProduct={(product) => setSelectedProduct(product)}
-              onAddToCart={(product) => handleAddToCart(product, 1)}
-            />
-          </div>
-
-          {/* SLIDE 2: MENU & BESTSELLERS */}
-          <div className="w-full h-full flex-shrink-0 overflow-y-auto">
-            <SlideMenuShop
-              products={filteredProducts}
-              activeCategory={activeCategory}
-              dietaryFilter={dietaryFilter}
-              onCategoryChange={setActiveCategory}
-              onDietaryChange={setDietaryFilter}
-              onViewProduct={(product) => setSelectedProduct(product)}
-              onAddToCart={(product) => handleAddToCart(product, 1)}
-              onOpenSearch={() => setSearchOpen(true)}
-            />
-          </div>
-
-          {/* SLIDE 3: STORY, PARLOUR VIBES & GALLERY */}
-          <div className="w-full h-full flex-shrink-0 overflow-y-auto">
-            <SlideStoryVibes
-              onReserveClick={() => setReservationOpen(true)}
-              onPlayGame={() => setShow3DGame(true)}
-            />
-          </div>
-
-          {/* SLIDE 4: 3D PIXAR ARCADE LOUNGE */}
-          <div className="w-full h-full flex-shrink-0 overflow-y-auto">
-            <SlideArcadeLounge onLaunchGame={handleLaunchGameWithOptions} />
-          </div>
-
-          {/* SLIDE 5: VISIT NEELANKARAI & CONTACT */}
-          <div className="w-full h-full flex-shrink-0 overflow-y-auto">
-            <SlideVisitContact onReserveTable={() => setReservationOpen(true)} />
-          </div>
-        </div>
-      </main>
-
-      {/* BOTTOM 5-SLIDE SWIPE NAVIGATOR RAIL */}
-      <footer className="shrink-0 bg-[#FFFAF3] border-t border-[#E6D2BC] px-4 sm:px-6 py-2.5">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          <button
-            type="button"
-            disabled={activeSlide === 0}
-            onClick={() => goToSlide(activeSlide - 1)}
-            aria-label="Previous slide"
-            className="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-bold rounded-full bg-[#FDE7CF] text-[#4B2414] hover:bg-[#E6D2BC] disabled:opacity-40 cursor-pointer transition-colors"
+        <main>
+          {/* SUNLIT SKY HERO BANNER WITH THREE SIGNATURE HANDS */}
+          <section
+            aria-label="Cremello Hero Showcase"
+            className="relative w-full overflow-hidden bg-[#82BEEA]"
           >
-            <ChevronLeft className="w-4 h-4" />
-            <span className="hidden sm:inline">Prev</span>
-          </button>
+            <div className="relative h-[480px] sm:h-auto sm:aspect-[16/10] w-full">
+              <img
+                src="/src/assets/images/hero_cremello_sky_hands_1795534666286.jpg"
+                alt="Hands lifting flaky golden butter croissant, truffle smash burger, and pistachio berry gelato against a bright blue sky"
+                className="w-full h-full object-cover object-bottom"
+                referrerPolicy="no-referrer"
+              />
 
-          {/* Interactive Slide Progress Dots / Pills */}
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none">
-            {CREMELLO_SLIDES.map((slide) => {
-              const isActive = activeSlide === slide.id;
-              return (
+              {/* Subtle Top Sky Atmosphere Overlay for Crisp White Headline Contrast */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-3/4 bg-gradient-to-b from-[#6AAFE6]/45 via-[#A5D3F4]/25 to-transparent pointer-events-none"
+              />
+
+              {/* Centered Headline + Subline + Dark Pill CTA positioned over Open Sky */}
+              <div className="absolute inset-x-0 top-4 sm:top-10 lg:top-12 px-4 flex flex-col items-center text-center">
+                <h1 className="font-groovy text-[2rem] sm:text-6xl lg:text-[4.25rem] uppercase text-white drop-shadow-[0_3px_14px_rgba(28,26,25,0.22)] [text-wrap:balance]">
+                  Crave Better.
+                  <br />
+                  Taste Fresher.
+                </h1>
+
+                <p className="mt-1.5 sm:mt-3 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.14em] text-[#1C1A19] max-w-[300px] sm:max-w-xl">
+                  Croissants, Japanese soft-serve, gelato, cheesecakes, tiramisu &amp; burgers crafted daily.
+                </p>
+
                 <button
-                  key={slide.id}
                   type="button"
-                  onClick={() => goToSlide(slide.id)}
-                  aria-label={`Go to slide ${slide.id + 1}: ${slide.label}`}
-                  className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
-                    isActive
-                      ? 'bg-[#4B2414] text-[#FFF3E3] shadow-xs'
-                      : 'bg-[#FFF3E3] text-[#6B5142] hover:bg-[#FDE7CF] border border-[#E6D2BC]'
-                  }`}
+                  onClick={() => scrollToSection('cravings')}
+                  className="mt-3 sm:mt-5 px-6 sm:px-7 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-white bg-[#1C1A19] hover:bg-[#EA7612] rounded-full shadow-lg btn-tactile cursor-pointer"
                 >
-                  <span className="sm:hidden">{slide.id + 1}</span>
-                  <span className="hidden sm:inline">{slide.shortLabel}</span>
+                  Order Now
                 </button>
-              );
-            })}
-          </div>
+              </div>
+            </div>
+          </section>
 
-          <button
-            type="button"
-            disabled={activeSlide === CREMELLO_SLIDES.length - 1}
-            onClick={() => goToSlide(activeSlide + 1)}
-            aria-label="Next slide"
-            className="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-bold rounded-full bg-[#D9923B] text-white hover:bg-[#C57E28] disabled:opacity-40 cursor-pointer transition-colors"
-          >
-            <span className="hidden sm:inline">Next</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
-      </footer>
+          {/* SCALLOPED DARK CHARCOAL BAND: "WHY CREMELLO?" */}
+          <ScallopedWhySection />
+
+          {/* FULL PRODUCT SHOWCASE: "FIND YOUR CRAVING" */}
+          <CravingCatalogSection
+            products={filteredProducts}
+            activeCategory={activeCategory}
+            dietaryFilter={dietaryFilter}
+            onCategoryChange={setActiveCategory}
+            onDietaryChange={setDietaryFilter}
+            onViewProduct={(product) => setSelectedProduct(product)}
+            onAddToCart={(product) => handleAddToCart(product, 1)}
+            onOpenSearch={() => setSearchOpen(true)}
+          />
+
+          {/* 3D PIXAR ARCADE + VISIT NEELANKARAI MAP + FOOTER */}
+          <ShowcaseBottomSections
+            onLaunchGame={handleLaunchGameWithOptions}
+            onReserveTable={() => setReservationOpen(true)}
+            onScrollToSection={scrollToSection}
+          />
+        </main>
+      </div>
 
       {/* MODALS & DRAWERS */}
       <ProductDetailModal

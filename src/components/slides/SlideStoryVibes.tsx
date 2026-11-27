@@ -1,55 +1,78 @@
 import React, { useState } from 'react';
-import { Coffee, Music, Sparkles, IceCream, ZoomIn, X, Gamepad2 } from 'lucide-react';
+import { Gamepad2, ZoomIn, X, Calendar, ArrowRight } from 'lucide-react';
 import { GALLERY_ITEMS } from '../../data/products';
 
 interface SlideStoryVibesProps {
   onReserveClick: () => void;
   onPlayGame: () => void;
+  onGoToArcade: () => void;
 }
 
-type StudioTab = 'story' | 'experience' | 'gallery';
+type StudioTab = 'experience' | 'story' | 'gallery';
+
+const STORY_STEPS = [
+  {
+    num: '01',
+    title: 'Small-Batch Italian Gelato',
+    subtitle: 'Traditional pozzetti wells churned daily in Neelankarai.',
+    image: '/src/assets/images/gelateria_italian_counter_1794379941127.jpg',
+  },
+  {
+    num: '02',
+    title: '72-Hour Butter Lamination',
+    subtitle: 'Pure AOP Normandy butter baked into crisp honeycomb croissants.',
+    image: '/src/assets/images/story_pastry_craft_1794378226900.jpg',
+  },
+  {
+    num: '03',
+    title: 'Espresso & Sunlit Gatherings',
+    subtitle: 'Chikmagalur single-origin brews & coastal good vibes.',
+    image: '/src/assets/images/cafe_cremello_interior_1794378228385.jpg',
+  },
+];
 
 export const SlideStoryVibes: React.FC<SlideStoryVibesProps> = ({
   onReserveClick,
   onPlayGame,
+  onGoToArcade,
 }) => {
-  const [activeTab, setActiveTab] = useState<StudioTab>('story');
+  const [activeTab, setActiveTab] = useState<StudioTab>('experience');
+  const [storyStepIdx, setStoryStepIdx] = useState(0);
   const [activePhoto, setActivePhoto] = useState<(typeof GALLERY_ITEMS)[0] | null>(null);
+
+  const currentStory = STORY_STEPS[storyStepIdx];
 
   return (
     <section
       aria-label="Our Story, Experience, and Gallery"
-      className="min-h-full flex flex-col justify-center py-6 sm:py-8 bg-[#FFFAF3]"
+      className="min-h-full flex flex-col justify-between bg-[#FFFDF8] text-[#4B2414]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-5">
-        {/* Top Header + Interactive Tab Switcher */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E6D2BC] pb-4">
-          <div>
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#4B2414]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7A8B4A]" />
-              <span>Atelier Heritage &amp; Café Soul</span>
-            </div>
-            <h2 className="font-chunky text-2xl sm:text-4xl font-bold text-[#4B2414] mt-1">
-              Made for the Love of <span className="italic font-normal text-[#D9923B]">Something Sweet.</span>
-            </h2>
-          </div>
+      {/* Top Full-Width Cocoa & Cream Checkerboard Ribbon matching Screenshot 4 */}
+      <div className="h-9 sm:h-11 w-full checker-cocoa-cream border-b-2 border-[#4B2414] shrink-0" />
 
-          <div className="inline-flex p-1 bg-[#FDE7CF] rounded-full border border-[#E6D2BC] self-start md:self-auto">
+      <div className="flex-1 flex flex-col justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-4 sm:py-5 space-y-4">
+        {/* Top Interactive Tab Switcher */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#4B2414]">
+            The Cremello Experience · Atelier Heritage
+          </p>
+
+          <div className="inline-flex p-1 bg-[#FFF6E5] rounded-full border-2 border-[#4B2414]">
             {(
               [
-                { id: 'story', label: 'Our Craft Story' },
                 { id: 'experience', label: 'Parlour Feeling' },
-                { id: 'gallery', label: 'Visual Gallery' },
+                { id: 'story', label: 'Craft Story' },
+                { id: 'gallery', label: 'Photo Gallery' },
               ] as const
             ).map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-2 text-xs font-bold rounded-full transition-all cursor-pointer whitespace-nowrap ${
+                className={`px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider rounded-full transition-colors cursor-pointer whitespace-nowrap ${
                   activeTab === tab.id
-                    ? 'bg-[#4B2414] text-white shadow-xs'
-                    : 'text-[#5C4033] hover:text-[#4B2414]'
+                    ? 'bg-[#4B2414] text-[#F6E27F]'
+                    : 'text-[#4B2414] hover:bg-[#F6E27F]/40'
                 }`}
               >
                 {tab.label}
@@ -58,151 +81,129 @@ export const SlideStoryVibes: React.FC<SlideStoryVibesProps> = ({
           </div>
         </div>
 
-        {/* TAB 1: OUR STORY */}
-        {activeTab === 'story' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5 relative">
-              <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[4/3] bg-[#FDE7CF]">
+        {/* TAB 1 & TAB 2: Magazine Editorial Split matching Screenshot 4 */}
+        {(activeTab === 'experience' || activeTab === 'story') && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            {/* Left Side: Huge Condensed Headline + Yellow CTAs + Mood Keywords + Mini Photo Strip */}
+            <div className="lg:col-span-6 space-y-5 relative z-10">
+              <h2 className="font-retro text-4xl sm:text-5xl lg:text-[3.7rem] uppercase text-[#4B2414] [text-wrap:balance]">
+                {activeTab === 'experience' ? (
+                  <>
+                    Come for the Gelato.
+                    <br />
+                    Stay for the Moment.
+                  </>
+                ) : (
+                  <>
+                    {currentStory.num}. {currentStory.title}
+                  </>
+                )}
+              </h2>
+
+              <p className="text-sm text-[#5C4033] max-w-md leading-relaxed">
+                {activeTab === 'experience'
+                  ? 'Every scoop is churned fresh with Sicilian Bronte pistachios and golden honey—crafted to turn quick coffee runs into slow coastal memories.'
+                  : currentStory.subtitle}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={onPlayGame}
+                  className="inline-flex items-center gap-2 px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-[#4B2414] bg-[#F6E27F] border-2 border-[#4B2414] rounded-full retro-btn-shadow cursor-pointer"
+                >
+                  <Gamepad2 className="w-4 h-4" />
+                  <span>Play 3D Game</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onReserveClick}
+                  className="inline-flex items-center gap-2 px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#4B2414] bg-[#FFF6E5] border-2 border-[#4B2414] rounded-full retro-btn-shadow cursor-pointer"
+                >
+                  <Calendar className="w-4 h-4" />
+                  <span>Reserve Table</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onGoToArcade}
+                  className="inline-flex items-center gap-1.5 py-2 text-xs font-extrabold uppercase tracking-wider text-[#4B2414] border-b-2 border-[#4B2414] hover:text-[#D9923B] hover:border-[#D9923B] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>3D Arcade</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              {/* Clean Outlined Keyword Badges */}
+              <div className="flex flex-wrap items-center gap-2 text-[10px] font-extrabold uppercase tracking-widest text-[#4B2414]">
+                <span className="px-3 py-1 rounded-full border border-[#4B2414]/25 bg-[#FFF6E5]">
+                  Cozy Corners
+                </span>
+                <span className="px-3 py-1 rounded-full border border-[#4B2414]/25 bg-[#FFF6E5]">
+                  Churned Daily
+                </span>
+                <span className="px-3 py-1 rounded-full border border-[#4B2414]/25 bg-[#FFF6E5]">
+                  Warm Amber Light
+                </span>
+              </div>
+
+              {/* 4-Photo Mini Filmstrip matching bottom strip of Screenshot 4 */}
+              <div className="grid grid-cols-4 gap-2.5 pt-1">
+                {GALLERY_ITEMS.slice(0, 4).map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActivePhoto(item)}
+                    className="group relative aspect-square rounded-2xl overflow-hidden border-2 border-[#4B2414]/20 hover:border-[#4B2414] cursor-pointer shadow-xs"
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      referrerPolicy="no-referrer"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Side: Featured Editorial Photo with Floating 01 / 02 / 03 Numbered Circles */}
+            <div className="lg:col-span-6 relative">
+              <div className="relative rounded-3xl overflow-hidden border-2 border-[#4B2414] shadow-xl aspect-[16/11] bg-[#FDE7CF]">
                 <img
-                  src="/src/assets/images/story_pastry_craft_1794378226900.jpg"
-                  alt="Artisanal patisserie chef delicately applying gold leaf in sunlit atelier"
+                  src={currentStory.image}
+                  alt={currentStory.title}
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#4B2414]/80 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#D9923B]">
-                    Master Craftsman Counter
-                  </span>
-                  <p className="font-display text-sm font-semibold text-[#FFF3E3]">
-                    Every layer balanced to the millimetre, every batch churned fresh.
-                  </p>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#4B2414]/80 via-transparent to-transparent flex items-end p-5">
+                  <div className="pl-12">
+                    <p className="text-[10px] font-extrabold uppercase tracking-widest text-[#F6E27F]">
+                      Chapter {currentStory.num}
+                    </p>
+                    <p className="font-retro text-2xl uppercase text-[#FFF6E5]">
+                      {currentStory.title}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className="hidden sm:block absolute -top-3 -right-3 bg-[#4B2414] text-[#FFF3E3] px-4 py-3 rounded-2xl shadow-lg border border-[#D9923B]/40">
-                <p className="text-[9px] uppercase tracking-wider text-[#D9923B] font-bold">Lamination</p>
-                <p className="font-chunky text-xl font-bold text-white">72 Hours</p>
-              </div>
-            </div>
 
-            <div className="lg:col-span-7 space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="bg-[#FFF3E3] p-4 rounded-2xl border border-[#E6D2BC]">
-                  <span className="font-chunky text-xl font-bold text-[#D9923B]">01</span>
-                  <h3 className="font-chunky text-base font-bold text-[#4B2414] mt-1">
-                    Italian Gelateria Soul
-                  </h3>
-                  <p className="text-xs text-[#5C4033] mt-1 leading-relaxed">
-                    Traditional pozzetti wells kept at ideal velvety scoop temperature, paired with flaky morning laminations.
-                  </p>
+                {/* Floating 01 / 02 / 03 Interactive Selector Circles matching Screenshot 4 */}
+                <div className="absolute left-3.5 top-1/2 -translate-y-1/2 flex flex-col gap-2.5">
+                  {STORY_STEPS.map((st, idx) => (
+                    <button
+                      key={st.num}
+                      type="button"
+                      onClick={() => setStoryStepIdx(idx)}
+                      aria-label={`Select story step ${st.num}`}
+                      className={`w-9 h-9 rounded-full text-xs font-extrabold border-2 cursor-pointer transition-transform ${
+                        storyStepIdx === idx
+                          ? 'bg-[#F6E27F] text-[#4B2414] border-[#4B2414] scale-110 retro-badge-shadow'
+                          : 'bg-[#4B2414]/80 text-[#FFF6E5] border-[#FFF6E5]/50 hover:bg-[#4B2414]'
+                      }`}
+                    >
+                      {st.num}
+                    </button>
+                  ))}
                 </div>
-                <div className="bg-[#FFF3E3] p-4 rounded-2xl border border-[#E6D2BC]">
-                  <span className="font-chunky text-xl font-bold text-[#7A8B4A]">02</span>
-                  <h3 className="font-chunky text-base font-bold text-[#4B2414] mt-1">
-                    Zero Shortcuts
-                  </h3>
-                  <p className="text-xs text-[#5C4033] mt-1 leading-relaxed">
-                    Normandy AOP butter, Bronte DOP Sicilian pistachios, 70% Valrhona chocolate, and Madagascar vanilla.
-                  </p>
-                </div>
-                <div className="bg-[#FFF3E3] p-4 rounded-2xl border border-[#E6D2BC]">
-                  <span className="font-chunky text-xl font-bold text-[#E78DA6]">03</span>
-                  <h3 className="font-chunky text-base font-bold text-[#4B2414] mt-1">
-                    Joyful Gatherings
-                  </h3>
-                  <p className="text-xs text-[#5C4033] mt-1 leading-relaxed">
-                    Crafted to turn everyday coffee catch-ups and milestone cakes into sunlit coastal memories.
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-[#FFF3E3] p-4 rounded-2xl border border-[#E6D2BC] flex items-center gap-4">
-                <div className="w-11 h-11 rounded-full bg-[#4B2414] text-[#D9923B] flex items-center justify-center font-chunky text-lg font-bold shrink-0">
-                  C
-                </div>
-                <div>
-                  <p className="font-display italic text-sm sm:text-base text-[#4B2414]">
-                    &ldquo;Life is too short for ordinary cake. Treat sweetness as an art form.&rdquo;
-                  </p>
-                  <p className="text-[11px] text-[#7A8B4A] uppercase tracking-wider font-bold mt-0.5">
-                    The Cremello Atelier Collective
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 2: THE PARLOUR EXPERIENCE */}
-        {activeTab === 'experience' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-6 relative rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[16/10] bg-[#FDE7CF]">
-              <img
-                src="/src/assets/images/gelateria_italian_counter_1794379941127.jpg"
-                alt="Warm glowing amber lighted Italian gelateria counter with brass pozzetti tubs"
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#4B2414]/90 via-[#4B2414]/30 to-transparent flex flex-col justify-end p-6 text-white">
-                <p className="font-chunky text-xl sm:text-2xl font-bold text-[#FFF3E3]">
-                  More Than Desserts. It&apos;s a Feeling.
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={onReserveClick}
-                    className="px-5 py-2 text-xs font-bold text-white bg-[#D9923B] hover:bg-[#C57E28] rounded-full cursor-pointer"
-                  >
-                    Reserve a Table
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onPlayGame}
-                    className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-bold text-white bg-[#7A8B4A] hover:bg-[#67773C] rounded-full cursor-pointer"
-                  >
-                    <Gamepad2 className="w-3.5 h-3.5" />
-                    <span>Enter 3D Parlour</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-[#FFF3E3] p-5 rounded-2xl border border-[#E6D2BC] space-y-2">
-                <div className="w-10 h-10 rounded-xl bg-[#EFF4E7] text-[#7A8B4A] flex items-center justify-center">
-                  <IceCream className="w-5 h-5" />
-                </div>
-                <h3 className="font-chunky text-base font-bold text-[#4B2414]">Il Pozzetto Gelato</h3>
-                <p className="text-xs text-[#6B5142] leading-relaxed">
-                  Recessed Italian wells keeping Sicilian pistachio, nocciola &amp; dark cacao silky smooth.
-                </p>
-              </div>
-              <div className="bg-[#FFF3E3] p-5 rounded-2xl border border-[#E6D2BC] space-y-2">
-                <div className="w-10 h-10 rounded-xl bg-[#FDE7CF] text-[#D9923B] flex items-center justify-center">
-                  <Coffee className="w-5 h-5" />
-                </div>
-                <h3 className="font-chunky text-base font-bold text-[#4B2414]">Single-Origin Brews</h3>
-                <p className="text-xs text-[#6B5142] leading-relaxed">
-                  Small-batch Chikmagalur Arabica pulled fresh for authentic affogatos and flat whites.
-                </p>
-              </div>
-              <div className="bg-[#FFF3E3] p-5 rounded-2xl border border-[#E6D2BC] space-y-2">
-                <div className="w-10 h-10 rounded-xl bg-[#FDEEF2] text-[#E78DA6] flex items-center justify-center">
-                  <Sparkles className="w-5 h-5" />
-                </div>
-                <h3 className="font-chunky text-base font-bold text-[#4B2414]">Celebrations &amp; Gifting</h3>
-                <p className="text-xs text-[#6B5142] leading-relaxed">
-                  Custom milestone entremets &amp; embossed pastel ribbon gift boxes.
-                </p>
-              </div>
-              <div className="bg-[#FFF3E3] p-5 rounded-2xl border border-[#E6D2BC] space-y-2">
-                <div className="w-10 h-10 rounded-xl bg-[#4B2414] text-[#FFF3E3] flex items-center justify-center">
-                  <Music className="w-5 h-5" />
-                </div>
-                <h3 className="font-chunky text-base font-bold text-[#4B2414]">Curated Soundscapes</h3>
-                <p className="text-xs text-[#6B5142] leading-relaxed">
-                  Warm acoustic jazz &amp; Italian vintage soul creating a cozy seaside haven.
-                </p>
               </div>
             </div>
           </div>
@@ -215,7 +216,7 @@ export const SlideStoryVibes: React.FC<SlideStoryVibesProps> = ({
               <div
                 key={item.id}
                 onClick={() => setActivePhoto(item)}
-                className="group relative aspect-[16/10] rounded-2xl overflow-hidden cursor-pointer border border-[#E6D2BC] bg-[#FFF3E3] shadow-xs hover:shadow-lg transition-all"
+                className="group relative aspect-[16/10] rounded-2xl overflow-hidden cursor-pointer border-2 border-[#4B2414] bg-[#FFF6E5] retro-btn-shadow"
               >
                 <img
                   src={item.image}
@@ -225,12 +226,12 @@ export const SlideStoryVibes: React.FC<SlideStoryVibesProps> = ({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#4B2414]/85 via-transparent to-transparent flex items-end justify-between p-3 text-white">
                   <div>
-                    <span className="text-[9px] uppercase font-bold tracking-widest text-[#D9923B]">
+                    <span className="text-[9px] uppercase font-bold tracking-widest text-[#F6E27F]">
                       {item.tag}
                     </span>
-                    <h3 className="font-chunky text-sm font-bold leading-tight">{item.title}</h3>
+                    <h3 className="font-retro text-base uppercase leading-tight">{item.title}</h3>
                   </div>
-                  <ZoomIn className="w-4 h-4 text-[#FFF3E3] shrink-0" />
+                  <ZoomIn className="w-4 h-4 text-[#FFF6E5] shrink-0" />
                 </div>
               </div>
             ))}
@@ -244,14 +245,14 @@ export const SlideStoryVibes: React.FC<SlideStoryVibesProps> = ({
             onClick={() => setActivePhoto(null)}
           >
             <div
-              className="relative max-w-3xl w-full bg-[#FFF3E3] rounded-3xl overflow-hidden shadow-2xl border-2 border-[#D9923B]"
+              className="relative max-w-3xl w-full bg-[#FFF6E5] rounded-3xl overflow-hidden shadow-2xl border-2 border-[#4B2414]"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => setActivePhoto(null)}
                 aria-label="Close photo preview"
-                className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-[#4B2414] text-white flex items-center justify-center cursor-pointer"
+                className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-[#F6E27F] border-2 border-[#4B2414] text-[#4B2414] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -265,16 +266,16 @@ export const SlideStoryVibes: React.FC<SlideStoryVibesProps> = ({
               </div>
               <div className="p-5 flex items-center justify-between gap-4">
                 <div>
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#D9923B]">
+                  <span className="text-[10px] uppercase font-extrabold tracking-widest text-[#D9923B]">
                     {activePhoto.tag}
                   </span>
-                  <h3 className="font-chunky text-xl font-bold text-[#4B2414]">{activePhoto.title}</h3>
+                  <h3 className="font-retro text-2xl uppercase text-[#4B2414]">{activePhoto.title}</h3>
                   <p className="text-xs text-[#5C4033] mt-0.5">{activePhoto.caption}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActivePhoto(null)}
-                  className="px-4 py-2 text-xs font-bold bg-[#4B2414] text-white rounded-full cursor-pointer"
+                  className="px-5 py-2 text-xs font-extrabold uppercase bg-[#4B2414] text-[#F6E27F] rounded-full cursor-pointer"
                 >
                   Close
                 </button>
