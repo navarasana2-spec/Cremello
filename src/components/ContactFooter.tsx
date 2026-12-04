@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Instagram, Mail, Phone, MapPin, Send, CheckCircle2, Sparkles, ArrowRight } from 'lucide-react';
 import { ContactFormData } from '../types';
-import { CremelloLogo, CremelloBrandWave } from './CremelloLogo';
+import { CremelloLogo } from './CremelloLogo';
 
 interface ContactFooterProps {
   onNavigateSection: (sectionId: string) => void;

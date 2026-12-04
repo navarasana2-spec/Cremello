@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
-import { Search, ArrowRight, Plus, UtensilsCrossed } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ShoppingBag, ChevronLeft, ChevronRight, Search, Eye, UtensilsCrossed } from 'lucide-react';
 import { Product, ProductCategory } from '../types';
 import { CATEGORIES } from '../data/products';
 import { formatINR } from '../utils/cart-calculator';
+import { PixelCheckerStamp } from './RetroDecor';
 
 interface CravingCatalogSectionProps {
   products: Product[];
@@ -15,6 +16,10 @@ interface CravingCatalogSectionProps {
   onOpenSearch: () => void;
 }
 
+const ITEMS_PER_PAGE = 4;
+type SizeOption = 'S' | 'M' | 'L';
+const SIZE_MULTIPLIER: Record<SizeOption, number> = { S: 1, M: 1.25, L: 1.5 };
+
 export const CravingCatalogSection: React.FC<CravingCatalogSectionProps> = ({
   products,
   activeCategory,
@@ -25,212 +30,340 @@ export const CravingCatalogSection: React.FC<CravingCatalogSectionProps> = ({
   onAddToCart,
   onOpenSearch,
 }) => {
-  const [showAll, setShowAll] = useState(false);
+  const [page, setPage] = useState(0);
+  const [spotlightIndex, setSpotlightIndex] = useState(1);
+  const [selectedSize, setSelectedSize] = useState<SizeOption>('M');
 
-  const visibleProducts = showAll || activeCategory !== 'all' ? products : products.slice(0, 8);
+  const totalPages = Math.max(1, Math.ceil(products.length / ITEMS_PER_PAGE));
+
+  useEffect(() => {
+    setPage(0);
+    setSpotlightIndex(products.length > 1 ? 1 : 0);
+  }, [activeCategory, dietaryFilter, products.length]);
+
+  const currentItems = products.slice(page * ITEMS_PER_PAGE, (page + 1) * ITEMS_PER_PAGE);
+  const resolvedSpotlight =
+    currentItems.length <= 1 ? 0 : Math.min(spotlightIndex, currentItems.length - 1);
+
+  const handleAddPedestalProduct = (product: Product, isSpotlight: boolean) => {
+    if (!isSpotlight || selectedSize === 'S') {
+      onAddToCart(product);
+      return;
+    }
+    const adjustedPrice = Math.round(product.price * SIZE_MULTIPLIER[selectedSize]);
+    onAddToCart({
+      ...product,
+      id: `${product.id}-${selectedSize}`,
+      name: `${product.name} (${selectedSize})`,
+      price: adjustedPrice,
+    });
+  };
 
   return (
     <section
       id="cravings"
-      aria-label="Find Your Craving Menu"
-      className="px-5 sm:px-10 lg:px-14 pt-6 sm:pt-8 pb-12 bg-[#FFFDF9]"
+      aria-label="Choose Your Dishes"
+      className="bg-[#4B2414] text-[#FFF6E5] py-12 sm:py-16 border-b-2 border-[#37180B]"
     >
-      {/* Top Heading + Search & Dietary Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h2 className="font-groovy text-3xl sm:text-5xl uppercase text-[#EA7612]">
-            Find Your Craving
-          </h2>
-          <p className="text-xs sm:text-sm text-[#6B5E55] mt-1.5">
-            Croissants, cakes, cheesecakes, tiramisu, Japanese soft-serve, gelato, brioche burgers &amp; more.
-          </p>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        {/* Top Editorial Row matching Reference Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div className="lg:col-span-6">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#FFF6E5]/85">
+              Signature Creations · Sweet &amp; Savory
+            </p>
+            <h2 className="font-retro text-4xl sm:text-5xl lg:text-[3.6rem] uppercase text-[#F6E27F] mt-1.5 [text-wrap:balance]">
+              A Little Different.
+              <br />
+              Deliciously So.
+            </h2>
+          </div>
+
+          <div className="lg:col-span-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <PixelCheckerStamp colorClass="bg-[#D2D0F8]" className="hidden sm:grid shrink-0" />
+            <p className="text-xs sm:text-sm text-[#FFF6E5]/85 leading-relaxed max-w-sm">
+              We believe good food &amp; gelato never need shortcuts—72-hour French croissants, Japanese soft-serve, smashed brioche burgers, tiramisu &amp; cheesecakes crafted fresh daily.
+            </p>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-full border border-[#1C1A19]/15 bg-[#FFF6E5] text-[#1C1A19] hover:border-[#EA7612] cursor-pointer whitespace-nowrap"
+        {/* Interactive Category & Dietary Controls */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div
+            role="tablist"
+            aria-label="Dish Categories"
+            className="flex items-center sm:flex-wrap gap-1.5 overflow-x-auto pb-1 max-w-full"
           >
-            <Search className="w-3.5 h-3.5 text-[#EA7612]" />
-            <span>Search</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onDietaryChange(dietaryFilter === 'eggless' ? 'all' : 'eggless')}
-            className={`px-3.5 py-2 text-xs font-bold rounded-full border transition-colors cursor-pointer whitespace-nowrap ${
-              dietaryFilter === 'eggless'
-                ? 'bg-[#7A8B4A] text-white border-[#7A8B4A]'
-                : 'bg-white text-[#1C1A19] border-[#1C1A19]/15 hover:border-[#1C1A19]'
-            }`}
-          >
-            Eggless
-          </button>
-          <button
-            type="button"
-            onClick={() => onDietaryChange(dietaryFilter === 'nut-free' ? 'all' : 'nut-free')}
-            className={`px-3.5 py-2 text-xs font-bold rounded-full border transition-colors cursor-pointer whitespace-nowrap ${
-              dietaryFilter === 'nut-free'
-                ? 'bg-[#EA7612] text-white border-[#EA7612]'
-                : 'bg-white text-[#1C1A19] border-[#1C1A19]/15 hover:border-[#1C1A19]'
-            }`}
-          >
-            Nut-Free
-          </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === 'all'}
+              onClick={() => onCategoryChange('all')}
+              className={`px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider rounded-full whitespace-nowrap shrink-0 border-2 transition-colors cursor-pointer ${
+                activeCategory === 'all'
+                  ? 'bg-[#F6E27F] text-[#4B2414] border-[#37180B]'
+                  : 'bg-[#37180B] text-[#FFF6E5] border-[#6B3B24] hover:border-[#F6E27F]'
+              }`}
+            >
+              All ({products.length})
+            </button>
+
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === cat.id}
+                onClick={() => onCategoryChange(cat.id)}
+                className={`px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider rounded-full whitespace-nowrap shrink-0 border-2 transition-colors cursor-pointer ${
+                  activeCategory === cat.id
+                    ? 'bg-[#F6E27F] text-[#4B2414] border-[#37180B]'
+                    : 'bg-[#37180B] text-[#FFF6E5] border-[#6B3B24] hover:border-[#F6E27F]'
+                }`}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-full bg-[#37180B] border border-[#6B3B24] text-[#FFF6E5] hover:border-[#F6E27F] cursor-pointer whitespace-nowrap"
+            >
+              <Search className="w-3.5 h-3.5 text-[#F6E27F]" />
+              <span>Search</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onDietaryChange(dietaryFilter === 'eggless' ? 'all' : 'eggless')}
+              className={`px-3 py-1.5 text-xs font-bold rounded-full border cursor-pointer whitespace-nowrap ${
+                dietaryFilter === 'eggless'
+                  ? 'bg-[#7A8B4A] text-white border-[#FFF6E5]'
+                  : 'bg-[#37180B] text-[#FFF6E5] border-[#6B3B24]'
+              }`}
+            >
+              Eggless
+            </button>
+            <button
+              type="button"
+              onClick={() => onDietaryChange(dietaryFilter === 'nut-free' ? 'all' : 'nut-free')}
+              className={`px-3 py-1.5 text-xs font-bold rounded-full border cursor-pointer whitespace-nowrap ${
+                dietaryFilter === 'nut-free'
+                  ? 'bg-[#F48FB1] text-[#4B2414] border-[#4B2414]'
+                  : 'bg-[#37180B] text-[#FFF6E5] border-[#6B3B24]'
+              }`}
+            >
+              Nut-Free
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* Category Filter Strip */}
-      <div
-        role="tablist"
-        aria-label="Menu Categories"
-        className="mt-6 flex items-center sm:flex-wrap gap-1.5 overflow-x-auto pb-2"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeCategory === 'all'}
-          onClick={() => onCategoryChange('all')}
-          className={`px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider rounded-full whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-            activeCategory === 'all'
-              ? 'bg-[#1C1A19] text-white'
-              : 'bg-[#FFF6E5] text-[#4B2414] hover:bg-[#EA7612]/15'
-          }`}
-        >
-          All
-        </button>
+        {/* 4-COLUMN SIGNATURE PEDESTAL DISH CHOOSER matching Reference Screenshot */}
+        {products.length === 0 ? (
+          <div className="text-center py-12 bg-[#37180B] rounded-3xl border-2 border-[#F6E27F] p-6 space-y-3">
+            <UtensilsCrossed className="w-8 h-8 text-[#F6E27F] mx-auto" />
+            <p className="font-retro text-2xl uppercase text-[#F6E27F]">
+              No dishes match this filter
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                onCategoryChange('all');
+                onDietaryChange('all');
+              }}
+              className="px-6 py-2.5 text-xs font-extrabold uppercase text-[#4B2414] bg-[#F6E27F] border-2 border-[#4B2414] rounded-full retro-btn-shadow cursor-pointer"
+            >
+              Show Full Menu
+            </button>
+          </div>
+        ) : (
+          <div className="pt-16 sm:pt-20 space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12 items-end">
+              {currentItems.map((product, idx) => {
+                const isSpotlight = idx === resolvedSpotlight;
+                const priceBadgeBg = isSpotlight
+                  ? 'bg-[#F48FB1]'
+                  : idx % 2 === 0
+                  ? 'bg-[#D2D0F8]'
+                  : 'bg-[#F48FB1]';
 
-        {CATEGORIES.map((cat) => (
-          <button
-            key={cat.id}
-            type="button"
-            role="tab"
-            aria-selected={activeCategory === cat.id}
-            onClick={() => onCategoryChange(cat.id)}
-            className={`px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider rounded-full whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-              activeCategory === cat.id
-                ? 'bg-[#1C1A19] text-white'
-                : 'bg-[#FFF6E5] text-[#4B2414] hover:bg-[#EA7612]/15'
-            }`}
-          >
-            {cat.name}
-          </button>
-        ))}
-      </div>
+                const adjustedPrice = isSpotlight
+                  ? Math.round(product.price * SIZE_MULTIPLIER[selectedSize])
+                  : product.price;
 
-      {/* Product Showcase Grid matching Reference Typography & Card Structure */}
-      {products.length === 0 ? (
-        <div className="mt-8 rounded-2xl bg-[#FFF6E5] p-10 text-center space-y-3">
-          <UtensilsCrossed className="w-8 h-8 text-[#EA7612] mx-auto" />
-          <p className="font-groovy text-2xl uppercase text-[#1C1A19]">
-            No delicacies match this filter
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              onCategoryChange('all');
-              onDietaryChange('all');
-            }}
-            className="px-6 py-2.5 text-xs font-extrabold uppercase tracking-wider bg-[#1C1A19] text-white rounded-full cursor-pointer"
-          >
-            Reset Filters
-          </button>
-        </div>
-      ) : (
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8">
-          {visibleProducts.map((product) => (
-            <article key={product.id} className="group flex flex-col">
-              {/* Tall Glossy Product Image */}
+                const richnessLevel = product.isChefSpecial ? 5 : 4;
+
+                return (
+                  <article
+                    key={product.id}
+                    onClick={() => setSpotlightIndex(idx)}
+                    className={`relative rounded-[26px] px-4 sm:px-5 pb-5 transition-all duration-200 cursor-pointer border-2 ${
+                      isSpotlight
+                        ? 'bg-[#F6E27F] border-[#37180B] text-[#4B2414] pt-28 lg:-mt-6 shadow-2xl'
+                        : 'bg-[#FFFDF8] border-[#37180B] text-[#4B2414] pt-24 hover:border-[#F6E27F]'
+                    }`}
+                  >
+                    {/* Floating Overlapping Dish Image popping above top edge */}
+                    <div
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onViewProduct(product);
+                      }}
+                      className={`absolute left-1/2 -translate-x-1/2 rounded-2xl overflow-hidden border-2 border-[#4B2414] bg-[#FDE7CF] shadow-xl ${
+                        isSpotlight
+                          ? '-top-11 w-40 h-32 sm:w-44 sm:h-34'
+                          : '-top-9 w-34 h-28 sm:w-36 sm:h-28'
+                      }`}
+                    >
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full h-full object-cover"
+                        referrerPolicy="no-referrer"
+                      />
+                    </div>
+
+                    {/* Floating Pink / Lavender "STARTING AT" Price Badge */}
+                    <div className="flex justify-center -mt-3 mb-2.5 relative z-10">
+                      <div
+                        className={`${priceBadgeBg} text-[#4B2414] border-2 border-[#4B2414] rounded-xl px-4 py-1 text-center retro-badge-shadow`}
+                      >
+                        <span className="block text-[9px] font-extrabold uppercase tracking-wider leading-none">
+                          Starting At
+                        </span>
+                        <span className="font-retro text-xl leading-tight tabular-nums">
+                          {formatINR(adjustedPrice)}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Dish Title & Tasting Notes */}
+                    <div className="text-center space-y-1">
+                      <h3 className="font-retro text-xl sm:text-2xl uppercase text-[#4B2414] leading-tight">
+                        {product.name}
+                      </h3>
+                      <p className="text-[11px] font-medium text-[#5C4033] line-clamp-1">
+                        {product.tastingNotes.slice(0, 2).join(' · ')}
+                      </p>
+                    </div>
+
+                    {/* Spotlight Interactive Controls: S / M / L Size + Richness Meter */}
+                    {isSpotlight && (
+                      <div className="mt-3.5 pt-3 border-t border-[#4B2414]/20 space-y-3">
+                        <div className="flex items-center justify-center gap-2">
+                          {(['S', 'M', 'L'] as SizeOption[]).map((sz) => (
+                            <button
+                              key={sz}
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedSize(sz);
+                              }}
+                              aria-label={`Select size ${sz}`}
+                              className={`w-9 h-9 rounded-lg font-extrabold text-xs border-2 cursor-pointer transition-colors ${
+                                selectedSize === sz
+                                  ? 'bg-[#4B2414] text-[#F6E27F] border-[#4B2414]'
+                                  : 'bg-[#FFFDF8] text-[#4B2414] border-[#4B2414]/35 hover:border-[#4B2414]'
+                              }`}
+                            >
+                              {sz}
+                            </button>
+                          ))}
+                        </div>
+
+                        <div className="flex items-center justify-center gap-2 text-[10px] font-bold text-[#4B2414]">
+                          <span>Light</span>
+                          <div className="flex items-center gap-1" aria-hidden="true">
+                            {[1, 2, 3, 4, 5].map((bar) => (
+                              <span
+                                key={bar}
+                                className={`w-2.5 h-2.5 border border-[#4B2414] ${
+                                  bar <= richnessLevel ? 'bg-[#4B2414]' : 'bg-transparent'
+                                }`}
+                              />
+                            ))}
+                          </div>
+                          <span>Rich</span>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Card Bottom Actions */}
+                    <div className="mt-4 flex items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onViewProduct(product);
+                        }}
+                        aria-label={`View details for ${product.name}`}
+                        className="p-2 rounded-full bg-[#FFF6E5] border-2 border-[#4B2414] text-[#4B2414] hover:bg-[#D2D0F8] cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleAddPedestalProduct(product, isSpotlight);
+                        }}
+                        className={`inline-flex items-center gap-1.5 px-5 py-2 text-[11px] font-extrabold uppercase tracking-wider border-2 border-[#4B2414] rounded-full retro-btn-shadow cursor-pointer ${
+                          isSpotlight
+                            ? 'bg-[#FFFDF8] text-[#4B2414]'
+                            : 'bg-[#F6E27F] text-[#4B2414]'
+                        }`}
+                      >
+                        <span>Add to Bag</span>
+                        <ShoppingBag className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* Bottom Circular Prev / Next Pedestal Pager matching Reference Screenshot */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <div className="hidden sm:block w-36" aria-hidden="true" />
+
+              <div className="flex items-center justify-center gap-4 mx-auto sm:mx-0">
+                <button
+                  type="button"
+                  disabled={page === 0}
+                  onClick={() => setPage((p) => Math.max(0, p - 1))}
+                  aria-label="Previous dishes"
+                  className="w-10 h-10 rounded-full bg-[#FFFDF8] border-2 border-[#4B2414] text-[#4B2414] flex items-center justify-center retro-btn-shadow disabled:opacity-40 cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <span className="text-xs font-extrabold text-[#F6E27F] tabular-nums">
+                  {page + 1} / {totalPages}
+                </span>
+                <button
+                  type="button"
+                  disabled={page >= totalPages - 1}
+                  onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+                  aria-label="Next dishes"
+                  className="w-10 h-10 rounded-full bg-[#F6E27F] border-2 border-[#4B2414] text-[#4B2414] flex items-center justify-center retro-btn-shadow disabled:opacity-40 cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+
               <button
                 type="button"
-                onClick={() => onViewProduct(product)}
-                className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-[#FFF6E5] cursor-pointer text-left focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#EA7612]"
+                onClick={onOpenSearch}
+                className="text-xs font-extrabold uppercase tracking-wider text-[#F6E27F] hover:text-white underline cursor-pointer mx-auto sm:mx-0"
               >
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                  referrerPolicy="no-referrer"
-                />
+                Browse All {products.length} Dishes
               </button>
-
-              {/* Title + Tabular Price Row */}
-              <div className="mt-3 flex items-baseline justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={() => onViewProduct(product)}
-                  className="font-groovy text-[14px] uppercase tracking-wide text-[#1C1A19] hover:text-[#EA7612] truncate text-left cursor-pointer"
-                >
-                  {product.name}
-                </button>
-                <span className="font-extrabold text-sm text-[#1C1A19] tabular-nums shrink-0">
-                  {formatINR(product.price)}
-                </span>
-              </div>
-
-              {/* Clean 2-Line Description */}
-              <p className="mt-1 text-xs text-[#6B5E55] leading-relaxed line-clamp-2 flex-1">
-                {product.description}
-              </p>
-
-              {/* Inline Functional Actions (Zero Pill Clutter) */}
-              <div className="mt-2.5 flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider">
-                <button
-                  type="button"
-                  onClick={() => onAddToCart(product)}
-                  className="inline-flex items-center gap-1 text-[#EA7612] hover:text-[#1C1A19] transition-colors cursor-pointer"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>Add to Bag</span>
-                </button>
-                <span className="text-[#1C1A19]/25" aria-hidden="true">
-                  ·
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onViewProduct(product)}
-                  className="text-[#6B5E55] hover:text-[#1C1A19] transition-colors cursor-pointer"
-                >
-                  Details
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
-
-      {/* Bottom Expand / Action Link matching Reference Bottom Caption */}
-      {products.length > 0 && (
-        <div className="mt-9 pt-4 border-t border-[#1C1A19]/10 flex flex-wrap items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={() => {
-              if (activeCategory !== 'all') {
-                onCategoryChange('all');
-                setShowAll(true);
-              } else {
-                setShowAll((v) => !v);
-              }
-            }}
-            className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-[#1C1A19] hover:text-[#EA7612] transition-colors cursor-pointer"
-          >
-            <span>
-              {showAll || activeCategory !== 'all'
-                ? 'Showing Full Menu — Show Highlights Only'
-                : `Find Your Favorite & View All ${products.length} Creations`}
-            </span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            className="text-[11px] font-bold uppercase tracking-wider text-[#6B5E55] hover:text-[#1C1A19] cursor-pointer"
-          >
-            Filter by Flavor Note
-          </button>
-        </div>
-      )}
+            </div>
+          </div>
+        )}
+      </div>
     </section>
   );
 };

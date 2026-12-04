@@ -4,10 +4,11 @@
  */
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { ArrowRight, Gamepad2, ShoppingBag } from 'lucide-react';
 import { Header } from './components/Header';
-import { ScallopedWhySection } from './components/ScallopedWhySection';
 import { CravingCatalogSection } from './components/CravingCatalogSection';
 import { ShowcaseBottomSections } from './components/ShowcaseBottomSections';
+import { RetroMarquee, PixelCheckerStamp } from './components/RetroDecor';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartDrawer } from './components/CartDrawer';
 import { SearchModal } from './components/SearchModal';
@@ -21,17 +22,14 @@ import { ChefVariant, GameMode } from './game/gelatoGameLogic';
 const CART_STORAGE_KEY = 'cremello_cart_v1';
 
 export default function App() {
-  // Menu & Filtering State
   const [activeCategory, setActiveCategory] = useState<ProductCategory>('all');
   const [dietaryFilter, setDietaryFilter] = useState<'all' | 'eggless' | 'nut-free'>('all');
 
-  // Modals & Drawers State
   const [cartOpen, setCartOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [reservationOpen, setReservationOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
-  // Full-Viewport 3D Pixar Game Mode
   const [gameParams] = useState(() => {
     if (typeof window === 'undefined') return { active: false, autostart: false };
     const params = new URLSearchParams(window.location.search);
@@ -43,7 +41,6 @@ export default function App() {
   const [selectedChef, setSelectedChef] = useState<ChefVariant>('pistachio');
   const [selectedMode, setSelectedMode] = useState<GameMode>('order_rush');
 
-  // Cart State
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
@@ -124,83 +121,155 @@ export default function App() {
   }
 
   return (
-    <div id="top" className="min-h-screen w-full cremello-pattern-bg py-0 sm:py-6 px-0 sm:px-6 lg:px-10 font-sans-body">
-      {/* Crisp Centered Single-Page Editorial Sheet matching Reference Showcase */}
-      <div className="max-w-[1160px] mx-auto bg-[#FFFDF9] text-[#1C1A19] shadow-[0_24px_64px_rgba(75,36,20,0.34)] overflow-hidden">
-        <Header
-          cartCount={totalCartCount}
-          onOpenCart={() => setCartOpen(true)}
-          onOpenReservation={() => setReservationOpen(true)}
-          onScrollToSection={scrollToSection}
-          onPlayGame={() => setShow3DGame(true)}
-        />
+    <div id="top" className="min-h-screen w-full bg-[#FFF6E5] text-[#4B2414] font-sans-body overflow-x-hidden">
+      <Header
+        cartCount={totalCartCount}
+        onOpenCart={() => setCartOpen(true)}
+        onOpenReservation={() => setReservationOpen(true)}
+        onScrollToSection={scrollToSection}
+        onPlayGame={() => setShow3DGame(true)}
+      />
 
-        <main>
-          {/* SUNLIT SKY HERO BANNER WITH THREE SIGNATURE HANDS */}
-          <section
-            aria-label="Cremello Hero Showcase"
-            className="relative w-full overflow-hidden bg-[#82BEEA]"
-          >
-            <div className="relative h-[480px] sm:h-auto sm:aspect-[16/10] w-full">
-              <img
-                src="/src/assets/images/hero_cremello_sky_hands_1795534666286.jpg"
-                alt="Hands lifting flaky golden butter croissant, truffle smash burger, and pistachio berry gelato against a bright blue sky"
-                className="w-full h-full object-cover object-bottom"
-                referrerPolicy="no-referrer"
-              />
+      <main>
+        {/* COHESIVE WARM CREAM EDITORIAL HERO */}
+        <section aria-label="Cremello Parlour Hero" className="relative bg-[#FFF6E5] pt-6 sm:pt-10 pb-8 overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Left Column: Bold Condensed Display & Direct Actions */}
+              <div className="lg:col-span-6 space-y-5">
+                <div className="flex items-center justify-between gap-4">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#D9923B]">
+                    Neelankarai Gelateria · Kitchen &amp; Pastry Atelier
+                  </p>
+                  <PixelCheckerStamp colorClass="bg-[#F6E27F]" className="hidden sm:grid shrink-0" />
+                </div>
 
-              {/* Subtle Top Sky Atmosphere Overlay for Crisp White Headline Contrast */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-3/4 bg-gradient-to-b from-[#6AAFE6]/45 via-[#A5D3F4]/25 to-transparent pointer-events-none"
-              />
-
-              {/* Centered Headline + Subline + Dark Pill CTA positioned over Open Sky */}
-              <div className="absolute inset-x-0 top-4 sm:top-10 lg:top-12 px-4 flex flex-col items-center text-center">
-                <h1 className="font-groovy text-[2rem] sm:text-6xl lg:text-[4.25rem] uppercase text-white drop-shadow-[0_3px_14px_rgba(28,26,25,0.22)] [text-wrap:balance]">
-                  Crave Better.
+                <h1 className="font-retro text-5xl sm:text-6xl lg:text-[4.4rem] uppercase text-[#4B2414] [text-wrap:balance]">
+                  Good Gelato.
                   <br />
-                  Taste Fresher.
+                  Sweet &amp; Savory.
                 </h1>
 
-                <p className="mt-1.5 sm:mt-3 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.14em] text-[#1C1A19] max-w-[300px] sm:max-w-xl">
-                  Croissants, Japanese soft-serve, gelato, cheesecakes, tiramisu &amp; burgers crafted daily.
+                <p className="text-sm sm:text-base text-[#5C4033] leading-relaxed max-w-lg">
+                  Warm French Normandy croissants, Hokkaido soft-serve, Italian pozzetti gelato, signature cheesecakes, tiramisu &amp; seared brioche burgers—crafted fresh every morning in Chennai.
                 </p>
 
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('cravings')}
-                  className="mt-3 sm:mt-5 px-6 sm:px-7 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-white bg-[#1C1A19] hover:bg-[#EA7612] rounded-full shadow-lg btn-tactile cursor-pointer"
-                >
-                  Order Now
-                </button>
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('cravings')}
+                    className="inline-flex items-center gap-2 px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-[#4B2414] bg-[#F6E27F] border-2 border-[#4B2414] rounded-full retro-btn-shadow cursor-pointer whitespace-nowrap"
+                  >
+                    <ShoppingBag className="w-4 h-4" />
+                    <span>Explore Dishes</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('visit-cremello')}
+                    className="inline-flex items-center gap-1.5 py-2 text-xs font-extrabold uppercase tracking-wider text-[#4B2414] border-b-2 border-[#4B2414] hover:text-[#D9923B] hover:border-[#D9923B] transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Visit Flagship</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShow3DGame(true)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#4B2414] bg-[#D2D0F8] border-2 border-[#4B2414] rounded-full retro-badge-shadow hover:bg-[#F48FB1] transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <Gamepad2 className="w-3.5 h-3.5" />
+                    <span>Play 3D</span>
+                  </button>
+                </div>
+
+                {/* Crisp Editorial Figures */}
+                <div className="grid grid-cols-3 gap-5 pt-4 border-t border-[#4B2414]/15 max-w-md">
+                  <div>
+                    <p className="font-retro text-3xl sm:text-4xl text-[#4B2414] tabular-nums">22+</p>
+                    <p className="text-xs font-semibold text-[#5C4033] mt-0.5">Gelato Flavours</p>
+                  </div>
+                  <div>
+                    <p className="font-retro text-3xl sm:text-4xl text-[#4B2414] tabular-nums">9</p>
+                    <p className="text-xs font-semibold text-[#5C4033] mt-0.5">House Kitchens</p>
+                  </div>
+                  <div>
+                    <p className="font-retro text-3xl sm:text-4xl text-[#4B2414] tabular-nums">12K+</p>
+                    <p className="text-xs font-semibold text-[#5C4033] mt-0.5">Happy Guests</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Studio Showcase Frame featuring Croissants, Burgers & Gelato */}
+              <div className="lg:col-span-6 grid grid-cols-12 gap-3.5 h-[300px] sm:h-[380px] lg:h-[460px]">
+                <div className="col-span-7 h-full rounded-3xl overflow-hidden border-2 border-[#4B2414] shadow-xl bg-[#FFFDF8]">
+                  <img
+                    src="/src/assets/images/cremello_hero_gelato_duo_1795515735970.jpg"
+                    alt="Cremello Caramel Sundae and Belgian Chocolate Gelato Cups"
+                    className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <div className="col-span-5 h-full flex flex-col gap-3.5 min-h-0">
+                  <div className="flex-1 min-h-0 rounded-3xl overflow-hidden border-2 border-[#4B2414] shadow-lg bg-[#FFFDF8]">
+                    <img
+                      src="/src/assets/images/product_japanese_icecream_1795534667017.jpg"
+                      alt="Japanese Hokkaido Uji Matcha Soft-Serve Cone"
+                      className="w-full h-full object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  <div className="flex-1 min-h-0 rounded-3xl overflow-hidden border-2 border-[#4B2414] shadow-lg bg-[#FFFDF8]">
+                    <img
+                      src="/src/assets/images/product_gourmet_burger_1795534668052.jpg"
+                      alt="Artisan Truffle Smash Brioche Burger"
+                      className="w-full h-full object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
-          </section>
+          </div>
 
-          {/* SCALLOPED DARK CHARCOAL BAND: "WHY CREMELLO?" */}
-          <ScallopedWhySection />
+          {/* Tilted Bubblegum Pink Ticker Strip bridging cleanly into Deep Cocoa Pedestal Dish Chooser */}
+          <div className="mt-8 sm:mt-10">
+            <RetroMarquee
+              items={[
+                'CROISSANTS',
+                'JAPANESE ICE CREAM',
+                'GELATO',
+                'BURGERS',
+                'TIRAMISU',
+                'CHEESECAKE',
+                'CAKES',
+              ]}
+              bgClass="bg-[#F48FB1]"
+              textClass="text-[#4B2414]"
+              tilted={true}
+            />
+          </div>
+        </section>
 
-          {/* FULL PRODUCT SHOWCASE: "FIND YOUR CRAVING" */}
-          <CravingCatalogSection
-            products={filteredProducts}
-            activeCategory={activeCategory}
-            dietaryFilter={dietaryFilter}
-            onCategoryChange={setActiveCategory}
-            onDietaryChange={setDietaryFilter}
-            onViewProduct={(product) => setSelectedProduct(product)}
-            onAddToCart={(product) => handleAddToCart(product, 1)}
-            onOpenSearch={() => setSearchOpen(true)}
-          />
+        {/* SECTION 2: SIGNATURE 4-PEDESTAL DISH CHOOSER ON DEEP COCOA */}
+        <CravingCatalogSection
+          products={filteredProducts}
+          activeCategory={activeCategory}
+          dietaryFilter={dietaryFilter}
+          onCategoryChange={setActiveCategory}
+          onDietaryChange={setDietaryFilter}
+          onViewProduct={(product) => setSelectedProduct(product)}
+          onAddToCart={(product) => handleAddToCart(product, 1)}
+          onOpenSearch={() => setSearchOpen(true)}
+        />
 
-          {/* 3D PIXAR ARCADE + VISIT NEELANKARAI MAP + FOOTER */}
-          <ShowcaseBottomSections
-            onLaunchGame={handleLaunchGameWithOptions}
-            onReserveTable={() => setReservationOpen(true)}
-            onScrollToSection={scrollToSection}
-          />
-        </main>
-      </div>
+        {/* SECTION 3 & 4: WHY CREMELLO, 3D PIXAR ARCADE & VISIT NEELANKARAI MAP + EXACT LOGO FOOTER */}
+        <ShowcaseBottomSections
+          onLaunchGame={handleLaunchGameWithOptions}
+          onReserveTable={() => setReservationOpen(true)}
+          onScrollToSection={scrollToSection}
+        />
+      </main>
 
       {/* MODALS & DRAWERS */}
       <ProductDetailModal

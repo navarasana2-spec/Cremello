@@ -1,76 +1,103 @@
 @import "tailwindcss";
 
 @theme {
-  --font-groovy: "Bagel Fat One", Impact, sans-serif;
+  --font-retro: "Anton", Impact, sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  /* Brand & Reference Showcase Palette */
-  --color-cremello-orange: #EA7612;
-  --color-cremello-orange-deep: #D86307;
-  --color-cremello-charcoal: #1C1A19;
+  /* Official Cremello & Signature Pedestal Palette */
   --color-cremello-cocoa: #4B2414;
-  --color-cremello-cream: #FFFDF9;
-  --color-cremello-paper: #FFF6E5;
+  --color-cremello-cocoa-dark: #37180B;
+  --color-cremello-cream: #FFF6E5;
+  --color-cremello-cream-warm: #FDE7CF;
+  --color-cremello-cream-card: #FFFDF8;
+  --color-cremello-yellow: #F6E27F;
+  --color-cremello-lavender: #D2D0F8;
+  --color-cremello-caramel: #D9923B;
+  --color-cremello-caramel-hover: #C57E28;
+  --color-cremello-pink: #F48FB1;
   --color-cremello-pistachio: #7A8B4A;
-  --color-cremello-pink: #E78DA6;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #EA7612;
-    color: #1C1A19;
+    background-color: #FFF6E5;
+    color: #4B2414;
   }
 }
 
-.font-groovy {
-  font-family: "Bagel Fat One", Impact, sans-serif;
-  letter-spacing: 0.01em;
+.font-retro {
+  font-family: "Anton", Impact, sans-serif;
+  letter-spacing: 0.015em;
   line-height: 0.96;
 }
 
 .font-display {
-  font-family: "Bagel Fat One", Georgia, serif;
+  font-family: "Anton", Georgia, serif;
+}
+
+.font-chunky {
+  font-family: "Anton", sans-serif;
+  letter-spacing: 0.015em;
 }
 
 .font-sans-body {
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-/* Vibrant Caramel-Orange Monogram Backdrop matching the Showcase Reference */
-.cremello-pattern-bg {
-  background-color: #EA7612;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg transform='rotate(-22 60 60)' opacity='0.24'%3E%3Crect x='28' y='28' width='64' height='64' rx='16' fill='%23C64B04'/%3E%3Cpath d='M71 50 C71 45 65 42 59 42 C50 42 44 49 44 60 C44 71 50 78 59 78 C65 78 71 75 71 70 C71 67 68 65 65 66 C63 67 61 68 59 68 C55 68 53 65 53 60 C53 55 55 52 59 52 C61 52 63 53 65 54 C68 55 71 53 71 50 Z' fill='%23EA7612'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 96px 96px;
+/* Tactile neo-retro button offset shadow */
+.retro-btn-shadow {
+  box-shadow: 0 4px 0 #4B2414;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.retro-btn-shadow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #4B2414;
+}
+.retro-btn-shadow:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #4B2414;
 }
 
-/* Tactile button subtle motion */
-.btn-tactile {
-  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, box-shadow 150ms ease;
+.retro-badge-shadow {
+  box-shadow: 0 3px 0 #4B2414;
 }
-.btn-tactile:hover {
-  transform: translateY(-1px);
+
+/* Marquee animation for tilted ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
-.btn-tactile:active {
-  transform: translateY(1px);
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .animate-marquee {
+    animation: none;
+  }
 }
 
-/* Custom scrollbar matching Caramel & Cream */
+/* Custom scrollbar matching Warm Cream & Cocoa */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: #FFF6E5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #EA7612;
+  background: #D9923B;
   border-radius: 9999px;
 }

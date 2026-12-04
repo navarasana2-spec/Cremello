@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight, Sparkles, Tag, Check, Truck, ShieldCheck } from 'lucide-react';
 import { CartItem } from '../types';
-import { calculateCart, formatINR, FREE_DELIVERY_THRESHOLD } from '../utils/cart-calculator';
+import { calculateCart, formatINR, FREE_DELIVERY_THRESHOLD, VALID_PROMO_CODES } from '../utils/cart-calculator';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -44,12 +44,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     const code = (codeToApply || promoInput).trim().toUpperCase();
     if (!code) return;
 
-    if (code === 'SWEETWELCOME' || code === 'CREMELLO10' || code === 'CHEFSECRET') {
+    const matchedPromo = VALID_PROMO_CODES[code];
+    if (matchedPromo) {
+      if (calculation.subtotal < matchedPromo.minOrder) {
+        setPromoMessage({
+          text: `Add ${formatINR(matchedPromo.minOrder - calculation.subtotal)} more to unlock "${code}".`,
+          isError: true,
+        });
+        return;
+      }
       setAppliedPromo(code);
       setPromoInput(code);
       setPromoMessage({ text: `Promo code "${code}" applied successfully!`, isError: false });
     } else {
-      setPromoMessage({ text: 'Invalid promo code. Try "SWEETWELCOME" or "CREMELLO10".', isError: true });
+      setPromoMessage({ text: 'Invalid promo code. Try "SWEETWELCOME" or "PIXARCHEF15".', isError: true });
     }
   };
 
