@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Sparkles, Compass, Gamepad2 } from 'lucide-react';
+import { CREMELLO_MEDIA } from '../assets/media';
 
 interface HeroProps {
   onShopNow: () => void;
@@ -94,7 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ onShopNow, onExploreMenu, onPlayGame
               {/* Main Editorial Image Card */}
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-[#FFFAF3] aspect-[4/3] sm:aspect-[16/11] bg-[#FDE7CF]">
                 <img
-                  src="/src/assets/images/hero_cremello_patisserie_1794378226390.jpg"
+                  src={CREMELLO_MEDIA.heroCremelloPatisserie}
                   alt="Cremello signature chocolate entremet, golden flaky croissants, and specialty latte"
                   className="w-full h-full object-cover transform hover:scale-102 transition-transform duration-700 ease-out"
                   referrerPolicy="no-referrer"

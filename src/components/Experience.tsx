@@ -1,5 +1,6 @@
 import React from 'react';
 import { Coffee, Music, Sparkles, Gamepad2, IceCream } from 'lucide-react';
+import { CREMELLO_MEDIA } from '../assets/media';
 
 interface ExperienceProps {
   onVisitClick: () => void;
@@ -32,7 +33,7 @@ export const Experience: React.FC<ExperienceProps> = ({ onVisitClick, onReserveC
         {/* Feature Visual Spread: Warm Amber Italian Gelateria Counter */}
         <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white mb-16 aspect-[16/9] bg-[#FDE7CF]">
           <img
-            src="/src/assets/images/gelateria_italian_counter_1794379941127.jpg"
+            src={CREMELLO_MEDIA.gelateriaItalianCounter}
             alt="Warm glowing amber lighted Italian gelateria counter with brass pozzetti tubs, marble counters, and cafe seating"
             className="w-full h-full object-cover transform hover:scale-101 transition-transform duration-700"
             referrerPolicy="no-referrer"

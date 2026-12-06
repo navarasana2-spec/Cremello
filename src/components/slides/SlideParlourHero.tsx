@@ -4,6 +4,7 @@ import { Product } from '../../types';
 import { PRODUCTS } from '../../data/products';
 import { formatINR } from '../../utils/cart-calculator';
 import { PixelCheckerStamp, RetroMarquee } from '../RetroDecor';
+import { CREMELLO_MEDIA } from '../../assets/media';
 
 interface SlideParlourHeroProps {
   onGoToMenu: () => void;
@@ -161,7 +162,7 @@ export const SlideParlourHero: React.FC<SlideParlourHeroProps> = ({
           <div className="lg:col-span-4 flex items-center justify-center">
             <div className="relative w-full max-w-[360px] sm:max-w-[400px] aspect-square rounded-3xl overflow-hidden border-2 border-[#4B2414]/10 shadow-xl bg-[#FFF6E5]">
               <img
-                src="/src/assets/images/cremello_hero_gelato_duo_1795515735970.jpg"
+                src={CREMELLO_MEDIA.cremelloHeroGelatoDuo}
                 alt="Cremello Caramel Gelato Sundae and Belgian Chocolate Iced Gelato Cup"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"

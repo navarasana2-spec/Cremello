@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Gamepad2, ZoomIn, X, Calendar, ArrowRight } from 'lucide-react';
 import { GALLERY_ITEMS } from '../../data/products';
+import { CREMELLO_MEDIA } from '../../assets/media';
 
 interface SlideStoryVibesProps {
   onReserveClick: () => void;
@@ -15,19 +16,19 @@ const STORY_STEPS = [
     num: '01',
     title: 'Small-Batch Italian Gelato',
     subtitle: 'Traditional pozzetti wells churned daily in Neelankarai.',
-    image: '/src/assets/images/gelateria_italian_counter_1794379941127.jpg',
+    image: CREMELLO_MEDIA.gelateriaItalianCounter,
   },
   {
     num: '02',
     title: '72-Hour Butter Lamination',
     subtitle: 'Pure AOP Normandy butter baked into crisp honeycomb croissants.',
-    image: '/src/assets/images/story_pastry_craft_1794378226900.jpg',
+    image: CREMELLO_MEDIA.storyPastryCraft,
   },
   {
     num: '03',
     title: 'Espresso & Sunlit Gatherings',
     subtitle: 'Chikmagalur single-origin brews & coastal good vibes.',
-    image: '/src/assets/images/cafe_cremello_interior_1794378228385.jpg',
+    image: CREMELLO_MEDIA.cafeCremelloInterior,
   },
 ];
 

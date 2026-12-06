@@ -17,6 +17,7 @@ import { InteractiveStoreMap } from '../InteractiveStoreMap';
 import { CremelloLogo } from '../CremelloLogo';
 import { RetroMarquee } from '../RetroDecor';
 import { ContactFormData } from '../../types';
+import { CREMELLO_MEDIA } from '../../assets/media';
 
 interface SlideVisitContactProps {
   onReserveTable: () => void;
@@ -114,7 +115,7 @@ export const SlideVisitContact: React.FC<SlideVisitContactProps> = ({
                 </div>
               ) : (
                 <img
-                  src="/src/assets/images/cremello_atelier_duo_cocoa_1795515736678.jpg"
+                  src={CREMELLO_MEDIA.cremelloAtelierDuoCocoa}
                   alt="Cremello Caramel Affogato and Pistachio Cold Brew floating cups"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"

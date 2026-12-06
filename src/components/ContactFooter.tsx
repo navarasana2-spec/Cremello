@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Instagram, Mail, Phone, MapPin, Send, CheckCircle2, Sparkles, ArrowRight } from 'lucide-react';
 import { ContactFormData } from '../types';
 import { CremelloLogo } from './CremelloLogo';
+import { CREMELLO_MEDIA } from '../assets/media';
 
 interface ContactFooterProps {
   onNavigateSection: (sectionId: string) => void;
@@ -230,10 +231,10 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onNavigateSection 
             {/* Curated 4-image Instagram grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
-                { img: '/src/assets/images/hero_cremello_patisserie_1794378226390.jpg', caption: 'Morning croissants' },
-                { img: '/src/assets/images/gelato_creations_amber_1794379940828.jpg', caption: 'Artisanal Gelato Coppa' },
-                { img: '/src/assets/images/dessert_berry_cheesecake_1794378227294.jpg', caption: 'Berry Cheesecake' },
-                { img: '/src/assets/images/gelateria_italian_counter_1794379941127.jpg', caption: 'Gelateria Counter' },
+                { img: CREMELLO_MEDIA.heroCremelloPatisserie, caption: 'Morning croissants' },
+                { img: CREMELLO_MEDIA.gelatoCreationsAmber, caption: 'Artisanal Gelato Coppa' },
+                { img: CREMELLO_MEDIA.dessertBerryCheesecake, caption: 'Berry Cheesecake' },
+                { img: CREMELLO_MEDIA.gelateriaItalianCounter, caption: 'Gelateria Counter' },
               ].map((item, idx) => (
                 <div key={idx} className="group relative aspect-square rounded-2xl overflow-hidden bg-[#37180B] border border-[#6B3B24]">
                   <img

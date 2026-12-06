@@ -18,6 +18,7 @@ import { PRODUCTS } from './data/products';
 import { CartItem, Product, ProductCategory } from './types';
 import { filterProducts } from './utils/cart-calculator';
 import { ChefVariant, GameMode } from './game/gelatoGameLogic';
+import { CREMELLO_MEDIA } from './assets/media';
 
 const CART_STORAGE_KEY = 'cremello_cart_v1';
 
@@ -44,7 +45,14 @@ export default function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved) as CartItem[];
+        return parsed.map((item) => {
+          const baseId = item.product.id.replace(/-(S|M|L)$/, '');
+          const canonical = PRODUCTS.find((p) => p.id === baseId);
+          return canonical ? { ...item, product: { ...item.product, image: canonical.image } } : item;
+        });
+      }
     } catch {
       // ignore
     }
@@ -204,7 +212,7 @@ export default function App() {
               <div className="lg:col-span-6 grid grid-cols-12 gap-3.5 h-[300px] sm:h-[380px] lg:h-[460px]">
                 <div className="col-span-7 h-full rounded-3xl overflow-hidden border-2 border-[#4B2414] shadow-xl bg-[#FFFDF8]">
                   <img
-                    src="/src/assets/images/regenerated_image_1796549272136.avif"
+                    src={CREMELLO_MEDIA.regeneratedHeroGelato}
                     alt="Cremello Artisan Gelato Creation"
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
@@ -213,7 +221,7 @@ export default function App() {
                 <div className="col-span-5 h-full flex flex-col gap-3.5 min-h-0">
                   <div className="flex-1 min-h-0 rounded-3xl overflow-hidden border-2 border-[#4B2414] shadow-lg bg-[#FFFDF8]">
                     <img
-                      src="/src/assets/images/product_japanese_icecream_1795534667017.jpg"
+                      src={CREMELLO_MEDIA.productJapaneseIcecream}
                       alt="Japanese Hokkaido Uji Matcha Soft-Serve Cone"
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
@@ -221,7 +229,7 @@ export default function App() {
                   </div>
                   <div className="flex-1 min-h-0 rounded-3xl overflow-hidden border-2 border-[#4B2414] shadow-lg bg-[#FFFDF8]">
                     <img
-                      src="/src/assets/images/product_gourmet_burger_1795534668052.jpg"
+                      src={CREMELLO_MEDIA.productGourmetBurger}
                       alt="Artisan Truffle Smash Brioche Burger"
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"

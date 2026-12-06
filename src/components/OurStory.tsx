@@ -1,5 +1,6 @@
 import React from 'react';
 import { Heart, Sparkles, Award, ChefHat } from 'lucide-react';
+import { CREMELLO_MEDIA } from '../assets/media';
 
 export const OurStory: React.FC = () => {
   return (
@@ -30,7 +31,7 @@ export const OurStory: React.FC = () => {
           <div className="lg:col-span-6 relative">
             <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[4/3] bg-[#FDE7CF]">
               <img
-                src="/src/assets/images/story_pastry_craft_1794378226900.jpg"
+                src={CREMELLO_MEDIA.storyPastryCraft}
                 alt="Artisanal patisserie chef delicately applying gold leaf to mirror-glazed chocolate entremet in sunlit atelier"
                 className="w-full h-full object-cover transform hover:scale-103 transition-transform duration-700 ease-out"
                 referrerPolicy="no-referrer"

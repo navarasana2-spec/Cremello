@@ -17,6 +17,7 @@ import { InteractiveStoreMap } from './InteractiveStoreMap';
 import { CremelloLogo } from './CremelloLogo';
 import { PixelCheckerStamp } from './RetroDecor';
 import { ContactFormData } from '../types';
+import { CREMELLO_MEDIA } from '../assets/media';
 
 interface ShowcaseBottomSectionsProps {
   onLaunchGame: (chef: ChefVariant, mode: GameMode) => void;
@@ -219,7 +220,7 @@ export const ShowcaseBottomSections: React.FC<ShowcaseBottomSectionsProps> = ({
             <div className="lg:col-span-5">
               <div className="rounded-2xl overflow-hidden aspect-[4/3] border-2 border-[#4B2414] bg-[#FFF6E5]">
                 <img
-                  src="/src/assets/images/cremello_hero_gelato_duo_1795515735970.jpg"
+                  src={CREMELLO_MEDIA.cremelloHeroGelatoDuo}
                   alt="Cremello Caramel Gelato Sundae and Belgian Chocolate Gelato Cups"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"

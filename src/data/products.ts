@@ -1,4 +1,5 @@
 import { CategoryInfo, Product } from '../types';
+import { CREMELLO_MEDIA } from '../assets/media';
 
 export const CATEGORIES: CategoryInfo[] = [
   {
@@ -8,7 +9,7 @@ export const CATEGORIES: CategoryInfo[] = [
     description: 'Crispy golden honeycomb croissants, pain suisse, and caramelized cruffins baked fresh every sunrise.',
     iconName: 'Croissant',
     badge: 'Baked Fresh Daily',
-    image: '/src/assets/images/product_golden_croissant_1795534667575.jpg',
+    image: CREMELLO_MEDIA.productGoldenCroissant,
   },
   {
     id: 'cakes-pastries',
@@ -17,7 +18,7 @@ export const CATEGORIES: CategoryInfo[] = [
     description: 'Mirror-glazed European entremets, pistachio frangipane tartlets, and signature single-portion cakes.',
     iconName: 'Cake',
     badge: 'Chef Signature',
-    image: '/src/assets/images/hero_cremello_patisserie_1794378226390.jpg',
+    image: CREMELLO_MEDIA.heroCremelloPatisserie,
   },
   {
     id: 'cheesecakes',
@@ -26,7 +27,7 @@ export const CATEGORIES: CategoryInfo[] = [
     description: 'Slow-baked with imported Philadelphia cream cheese, spiced graham crusts, and berry reductions.',
     iconName: 'PieChart',
     badge: 'Popular',
-    image: '/src/assets/images/dessert_berry_cheesecake_1794378227294.jpg',
+    image: CREMELLO_MEDIA.dessertBerryCheesecake,
   },
   {
     id: 'tiramisu-specialty',
@@ -35,7 +36,7 @@ export const CATEGORIES: CategoryInfo[] = [
     description: 'Savoiardi soaked in bold house espresso, whipped Italian mascarpone cream, and Valrhona cocoa.',
     iconName: 'Sparkles',
     badge: 'House Favorite',
-    image: '/src/assets/images/dessert_signature_tiramisu_1794378227433.jpg',
+    image: CREMELLO_MEDIA.dessertSignatureTiramisu,
   },
   {
     id: 'japanese-icecream',
@@ -44,7 +45,7 @@ export const CATEGORIES: CategoryInfo[] = [
     description: 'Ultra-silky Hokkaido cream swirls, Kyoto Uji matcha cones, toasted black sesame, and mochi pearls.',
     iconName: 'IceCream',
     badge: 'New Craze',
-    image: '/src/assets/images/product_japanese_icecream_1795534667017.jpg',
+    image: CREMELLO_MEDIA.productJapaneseIcecream,
   },
   {
     id: 'icecream-sundaes',
@@ -53,7 +54,7 @@ export const CATEGORIES: CategoryInfo[] = [
     description: 'Dense small-batch gelato churned with Sicilian Bronte pistachios, Madagascar vanilla, and wildflower honey.',
     iconName: 'IceCream',
     badge: 'Gelateria Special',
-    image: '/src/assets/images/gelato_creations_amber_1794379940828.jpg',
+    image: CREMELLO_MEDIA.gelatoCreationsAmber,
   },
   {
     id: 'burgers',
@@ -62,7 +63,7 @@ export const CATEGORIES: CategoryInfo[] = [
     description: 'Toasted sesame brioche buns with seared double patties, aged cheddar, caramelized onions, and truffle glaze.',
     iconName: 'Flame',
     badge: 'Savory Hit',
-    image: '/src/assets/images/product_gourmet_burger_1795534668052.jpg',
+    image: CREMELLO_MEDIA.productGourmetBurger,
   },
   {
     id: 'brownies-cookies',
@@ -70,7 +71,7 @@ export const CATEGORIES: CategoryInfo[] = [
     tagline: 'Valrhona Fudge Brownies & Bonbons',
     description: 'Rich 70% dark Belgian chocolate brownies, chunky NYC brookies, and hand-painted praline bonbons.',
     iconName: 'Cookie',
-    image: '/src/assets/images/story_pastry_craft_1794378226900.jpg',
+    image: CREMELLO_MEDIA.storyPastryCraft,
   },
   {
     id: 'coffee-beverages',
@@ -78,7 +79,7 @@ export const CATEGORIES: CategoryInfo[] = [
     tagline: 'Single-Origin Estate Espresso & Cold Brews',
     description: 'High-altitude Chikmagalur Arabica espresso, Spanish iced lattes, and silky gelato affogatos.',
     iconName: 'Coffee',
-    image: '/src/assets/images/cafe_cremello_interior_1794378228385.jpg',
+    image: CREMELLO_MEDIA.cafeCremelloInterior,
   },
 ];
 
@@ -90,7 +91,7 @@ export const PRODUCTS: Product[] = [
     price: 190,
     description: '27-layer French Normandy butter croissant with golden honeycomb flakiness and toasted almonds.',
     longDescription: 'Laminated over three delicate days with pure French butter containing 84% butterfat. Baked each morning to achieve an ethereal golden crust that shatters on contact, unveiling an airy honeycomb crumb.',
-    image: '/src/assets/images/product_golden_croissant_1795534667575.jpg',
+    image: CREMELLO_MEDIA.productGoldenCroissant,
     isBestseller: true,
     dietary: {
       isVegetarian: true,
@@ -109,7 +110,7 @@ export const PRODUCTS: Product[] = [
     price: 350,
     description: 'Velvety Japanese Hokkaido milk & ceremonial Uji matcha soft-serve in crisp waffle cone with mochi.',
     longDescription: 'Flown-in inspiration from Tokyo and Sapporo creameries. Ultra-creamy rich milk soft-serve swirled cleanly with first-harvest ceremonial Uji matcha, topped with pastel mochi pearls and toasted sesame.',
-    image: '/src/assets/images/product_japanese_icecream_1795534667017.jpg',
+    image: CREMELLO_MEDIA.productJapaneseIcecream,
     isBestseller: true,
     isChefSpecial: true,
     dietary: {
@@ -130,7 +131,7 @@ export const PRODUCTS: Product[] = [
     price: 440,
     description: 'Seared double smash patty with melted aged cheddar, caramelized onions & truffle aioli in house brioche.',
     longDescription: 'Savory bakery perfection from our Neelankarai kitchen. House-baked sesame butter brioche toasted crisp on the griddle, stacked with crispy-edged smash patties, double sharp cheddar, caramelized onions, crisp greens, and black truffle house sauce.',
-    image: '/src/assets/images/product_gourmet_burger_1795534668052.jpg',
+    image: CREMELLO_MEDIA.productGourmetBurger,
     isBestseller: true,
     isChefSpecial: true,
     dietary: {
@@ -150,7 +151,7 @@ export const PRODUCTS: Product[] = [
     price: 340,
     description: 'Slow-churned Sicilian Bronte pistachio & Piedmont gianduja gelato drizzled with warm wildflower honey.',
     longDescription: 'Authentic Italian pozzetti gelato churned daily in small batches without excess air, letting pure roasted Sicilian Bronte pistachio and silky Piedmont chocolate hazelnut shine.',
-    image: '/src/assets/images/gelato_creations_amber_1794379940828.jpg',
+    image: CREMELLO_MEDIA.gelatoCreationsAmber,
     isBestseller: true,
     isChefSpecial: true,
     dietary: {
@@ -171,7 +172,7 @@ export const PRODUCTS: Product[] = [
     price: 390,
     description: 'Savoiardi fingers steeped in house espresso, whipped Italian mascarpone, and bittersweet Valrhona cocoa.',
     longDescription: 'Crafted following northern Venetian heritage. Crisp artisan ladyfingers soaked in double-extracted Cremello espresso and layered with velvety whipped Italian mascarpone and 100% dark cocoa powder.',
-    image: '/src/assets/images/dessert_signature_tiramisu_1794378227433.jpg',
+    image: CREMELLO_MEDIA.dessertSignatureTiramisu,
     isBestseller: true,
     isChefSpecial: true,
     dietary: {
@@ -192,7 +193,7 @@ export const PRODUCTS: Product[] = [
     price: 360,
     description: 'Slow-baked velvety cream cheese on buttery graham crust crowned with wild berries and vanilla bean.',
     longDescription: 'Prepared with rich imported Philadelphia cream cheese, cultured sour cream, and genuine bourbon vanilla from Madagascar, baked gently over a handmade honey graham crust and finished with fresh berry compote.',
-    image: '/src/assets/images/dessert_berry_cheesecake_1794378227294.jpg',
+    image: CREMELLO_MEDIA.dessertBerryCheesecake,
     isBestseller: true,
     dietary: {
       isVegetarian: true,
@@ -212,7 +213,7 @@ export const PRODUCTS: Product[] = [
     price: 420,
     description: 'Glossy dark chocolate mirror glaze, roasted hazelnut praline crunch, and 64% Valrhona gianduja mousse.',
     longDescription: 'An architectural European cake entremet. Features a crisp caramelized feuilletine praline base, moist cocoa sponge, silky 64% Valrhona mousse, and a mirror cocoa glaze.',
-    image: '/src/assets/images/hero_cremello_patisserie_1794378226390.jpg',
+    image: CREMELLO_MEDIA.heroCremelloPatisserie,
     isBestseller: true,
     isChefSpecial: true,
     dietary: {
@@ -232,7 +233,7 @@ export const PRODUCTS: Product[] = [
     price: 330,
     description: 'Layered salted caramel & dark Belgian gelato finished with whipped cream, caramel cubes, and fudge.',
     longDescription: 'Indulgent sundae pairing rich dark Belgian chocolate gelato with toasted sea-salt caramel gelato, warm butterscotch drizzle, chewy caramel cubes, and hand-whipped Madagascar vanilla cream.',
-    image: '/src/assets/images/cremello_hero_gelato_duo_1795515735970.jpg',
+    image: CREMELLO_MEDIA.cremelloHeroGelatoDuo,
     isBestseller: true,
     dietary: {
       isVegetarian: true,
@@ -251,7 +252,7 @@ export const PRODUCTS: Product[] = [
     price: 280,
     description: 'Dense fudgy brownie baked with 70% dark Callebaut chocolate, Piedmont hazelnuts & flaky sea salt.',
     longDescription: 'Intensely rich with melted 70% dark Belgian chocolate and French cultured butter, baked to achieve a glossy papery crust and molten fudge interior studded with roasted hazelnuts.',
-    image: '/src/assets/images/story_pastry_craft_1794378226900.jpg',
+    image: CREMELLO_MEDIA.storyPastryCraft,
     isBestseller: true,
     dietary: {
       isVegetarian: true,
@@ -270,7 +271,7 @@ export const PRODUCTS: Product[] = [
     price: 390,
     description: 'Golden herb-crusted cottage cheese patty, smoky chipotle crema & melted cheddar on warm milk brioche.',
     longDescription: 'A crisp vegetarian cafe favorite. Thick cottage cheese marinated in coastal herbs, breaded crisp, and served with smoky chipotle crema, crunchy slaw, and melted cheddar inside our freshly baked butter brioche.',
-    image: '/src/assets/images/product_gourmet_burger_1795534668052.jpg',
+    image: CREMELLO_MEDIA.productGourmetBurger,
     dietary: {
       isVegetarian: true,
       isEggless: true,
@@ -288,7 +289,7 @@ export const PRODUCTS: Product[] = [
     price: 240,
     description: 'Flaky spiral croissant muffin rolled in cinnamon sugar and piped with warm salted caramel cream.',
     longDescription: 'Croissant dough laminated with French butter and baked in tall fluted tins for crispy spiral peaks, filled to order with fleur de sel caramel and Madagascar vanilla diplomat cream.',
-    image: '/src/assets/images/product_golden_croissant_1795534667575.jpg',
+    image: CREMELLO_MEDIA.productGoldenCroissant,
     dietary: {
       isVegetarian: true,
       isEggless: true,
@@ -306,7 +307,7 @@ export const PRODUCTS: Product[] = [
     price: 360,
     description: 'Creamy Japanese milk soft-serve layered with citrusy yuzu jelly, matcha crumble, and chewy shiratama mochi.',
     longDescription: 'Light, floral, and ultra-velvety Japanese parfait alternating clouds of Hokkaido vanilla milk soft-serve, sparkling yuzu citrus jelly, crispy rice puffs, and soft shiratama mochi.',
-    image: '/src/assets/images/product_japanese_icecream_1795534667017.jpg',
+    image: CREMELLO_MEDIA.productJapaneseIcecream,
     dietary: {
       isVegetarian: true,
       isEggless: true,
@@ -324,7 +325,7 @@ export const PRODUCTS: Product[] = [
     price: 410,
     description: 'Crisp French butter pastry shell with Sicilian pistachio frangipane and fresh raspberry white ganache.',
     longDescription: 'Balancing toasted green Sicilian pistachio cream with bright red raspberry coulis and whipped ivory white chocolate ganache inside a tender sable crust.',
-    image: '/src/assets/images/hero_cremello_patisserie_1794378226390.jpg',
+    image: CREMELLO_MEDIA.heroCremelloPatisserie,
     dietary: {
       isVegetarian: true,
       isEggless: true,
@@ -342,7 +343,7 @@ export const PRODUCTS: Product[] = [
     price: 380,
     description: 'San Sebastian caramelized crust with a warm molten custard-like cream cheese center.',
     longDescription: 'Baked hot for a deeply toasted amber top while preserving an impossibly creamy, pudding-soft cheesecake heart.',
-    image: '/src/assets/images/dessert_berry_cheesecake_1794378227294.jpg',
+    image: CREMELLO_MEDIA.dessertBerryCheesecake,
     dietary: {
       isVegetarian: true,
       isEggless: false,
@@ -361,7 +362,7 @@ export const PRODUCTS: Product[] = [
     price: 260,
     description: 'Chikmagalur estate espresso poured over chilled sweetened milk & gelato—ideal with sweet & savory bites.',
     longDescription: 'Silky high-altitude Chikmagalur Arabica beans extracted slow and poured over iced whole milk with a ribbon of house caramelized dulce and optional vanilla gelato scoop.',
-    image: '/src/assets/images/cremello_atelier_duo_cocoa_1795515736678.jpg',
+    image: CREMELLO_MEDIA.cremelloAtelierDuoCocoa,
     dietary: {
       isVegetarian: true,
       isEggless: true,
@@ -379,42 +380,42 @@ export const GALLERY_ITEMS = [
     id: 'gal-1',
     title: 'Morning Croissants',
     tag: 'Bakery',
-    image: '/src/assets/images/product_golden_croissant_1795534667575.jpg',
+    image: CREMELLO_MEDIA.productGoldenCroissant,
     caption: 'Freshly pulled 27-layer croissants with Normandy butter every morning at sunrise.',
   },
   {
     id: 'gal-2',
     title: 'Hokkaido Swirls',
     tag: 'Japanese Ice Cream',
-    image: '/src/assets/images/product_japanese_icecream_1795534667017.jpg',
+    image: CREMELLO_MEDIA.productJapaneseIcecream,
     caption: 'Ceremonial Kyoto matcha & cream soft-serve swirled into crispy artisan waffle cones.',
   },
   {
     id: 'gal-3',
     title: 'Brioche Smash Burgers',
     tag: 'Savory Kitchen',
-    image: '/src/assets/images/product_gourmet_burger_1795534668052.jpg',
+    image: CREMELLO_MEDIA.productGourmetBurger,
     caption: 'House-baked butter brioche burgers with seared crust & house truffle sauce.',
   },
   {
     id: 'gal-4',
     title: 'Venetian Tiramisu',
     tag: 'Desserts',
-    image: '/src/assets/images/dessert_signature_tiramisu_1794378227433.jpg',
+    image: CREMELLO_MEDIA.dessertSignatureTiramisu,
     caption: 'Our signature espresso-soaked mascarpone tiramisu served chilled.',
   },
   {
     id: 'gal-5',
     title: 'Neelankarai Gelato Bar',
     tag: 'Parlour',
-    image: '/src/assets/images/gelateria_italian_counter_1794379941127.jpg',
+    image: CREMELLO_MEDIA.gelateriaItalianCounter,
     caption: 'Traditional Italian pozzetti wells at 27 Beach Rd, Neelankarai.',
   },
   {
     id: 'gal-6',
     title: 'Sunlit Café Gatherings',
     tag: 'Good Vibes',
-    image: '/src/assets/images/cafe_cremello_interior_1794378228385.jpg',
+    image: CREMELLO_MEDIA.cafeCremelloInterior,
     caption: 'Coastal light, roasted estate coffee, and late-night dessert runs.',
   },
 ];
