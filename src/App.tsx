@@ -204,8 +204,8 @@ export default function App() {
               <div className="lg:col-span-6 grid grid-cols-12 gap-3.5 h-[300px] sm:h-[380px] lg:h-[460px]">
                 <div className="col-span-7 h-full rounded-3xl overflow-hidden border-2 border-[#4B2414] shadow-xl bg-[#FFFDF8]">
                   <img
-                    src="/src/assets/images/cremello_hero_gelato_duo_1795515735970.jpg"
-                    alt="Cremello Caramel Sundae and Belgian Chocolate Gelato Cups"
+                    src="/src/assets/images/regenerated_image_1796549272136.avif"
+                    alt="Cremello Artisan Gelato Creation"
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
                   />
